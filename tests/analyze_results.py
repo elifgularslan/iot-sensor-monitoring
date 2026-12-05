@@ -1,4 +1,4 @@
-"""Experiment log analyzer and chart generator (Student 4).
+"""Experiment log analyzer and chart generator.
 
 Reads sender CSV logs (``sent_sensor_*.csv``) and receiver CSV log
 (``received.csv``) under ``data/experiments/<run_id>/``, validates the shared

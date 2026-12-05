@@ -1,4 +1,4 @@
-"""Streamlit dashboard for the IoT Sensor Monitoring System (Student 4).
+"""Streamlit dashboard for the IoT Sensor Monitoring System.
 
 Reads the local SQLite database (read-only) populated by the MQTT subscriber,
 displays latest readings, historical per-sensor charts, and ONLINE / OFFLINE /

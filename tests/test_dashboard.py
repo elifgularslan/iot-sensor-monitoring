@@ -1,4 +1,4 @@
-"""Unit tests for Student 4 deliverables (pressure sensor, dashboard, analysis)."""
+"""Unit tests for the pressure sensor, Streamlit dashboard, and result analyzer."""
 
 import csv
 import math
