@@ -56,14 +56,17 @@ Dört sensörü tek komutla aynı deney parametreleriyle (`--qos`, `--interval`,
 - **Başlangıç Koşulları:** Mosquitto broker aktif (`1883`), merkezi subscriber yeni `run_id` ile bağlı ve `SUBACK` almış durumda, dört sensör henüz başlatılmamış.
 - **Sabit Tutulan Parametreler:** 4 sensör (`sensor_01..04`), `QoS = 1`, `interval = 2.0 s` (toplam teorik hız `2 mesaj/s`), yayın süresi `120 s`, bitiş sonrası kuyruk boşalma beklemesi `15 s`.
 - **Adımlar:** Subscriber başlatılır -> `python -m sensors.run_sensors --qos 1 --interval 2 --run-id <run_id>` ile 120 sn yayın yapılır -> Publisher'lar `Ctrl+C` ile temiz kapatılır -> 15 sn beklenip subscriber durdurulur -> `python -m tests.analyze_results --run-id <run_id>` ile metrikler hesaplanır.
+- **Beklenen Sonuç:** Bağlantı kesintisi olmayan yerel ortamda üretilen tüm mesajların kayıpsız (%100'e yakın teslimat oranıyla) alınması, mükerrer (duplicate) mesaj oluşmaması veya oluşursa veritabanında tekilleştirilmesi ve düşük/kararlı gecikme görülmesi.
 
 ### 4.2. T2 – Yük Değişimi Deneyi (Lider: Öğrenci 1)
 - **Amaç:** Sensör sayısı (`4`), `QoS = 1`, yayın süresi (`120 s`) ve ağ ortamı sabit tutulurken gönderim aralığının küçültülmesiyle artan mesaj hızının teslimat oranı ile medyan/p95 uçtan uca gecikmeye etkisini ölçmek.
+- **Başlangıç Koşulları:** Mosquitto broker aktif (`1883`), merkezi subscriber ilgili izole `run_id` ile bağlı ve `SUBACK` almış durumda, önceki koşumdan kalan aktif yayıncı yok.
 - **Değiştirilen Tek Değişken (`--interval`):**
   1. `interval = 2.0 s` (~2 mesaj/sn toplam)
   2. `interval = 1.0 s` (~4 mesaj/sn toplam)
   3. `interval = 0.25 s` (~16 mesaj/sn toplam)
-- **Adımlar:** Her hız kademesi izole bir `run_id` ile aynı başlangıç ve bitiş penceresi kurallarıyla çalıştırılır; sonuçlar `tests.analyze_results --compare` komutuyla karşılaştırılır.
+- **Adımlar:** Her hız kademesi izole bir `run_id` ile 120 sn yayın + 15 sn bitiş bekleme penceresi kurallarıyla çalıştırılır; sonuçlar `python -m tests.analyze_results --compare <run_2s> <run_1s> <run_025s>` komutuyla karşılaştırılır.
+- **Beklenen Sonuç:** Gönderim aralığı 2 sn'den 1 sn ve 0.25 sn'ye düşürüldüğünde saniyedeki mesaj hızının yaklaşık 2, 4 ve 16 mesaj/sn seviyelerine çıkması; sistem kapasitesi aşılmadığı sürece teslimat oranının korunması ancak artan trafik yoğunluğuyla birlikte uçtan uca p95 gecikmede artış gözlenebilmesi.
 
 ---
 
@@ -82,12 +85,13 @@ Dört sensörü tek komutla aynı deney parametreleriyle (`--qos`, `--interval`,
 
 ---
 
-## 6. Evaluation ve Sınırlamalar (Öğrenci 1 Taslağı)
+## 6. Evaluation, Sınırlamalar ve Gelecekteki Geliştirmeler (Öğrenci 1 Taslağı)
 
 1. **Simülasyon ve Fiziksel Ortam Farkı:** Sensör verileri yazılımsal rastgele sayı üreteçleriyle oluşturulduğundan donanımsal ADC gürültüsü, sensör ısınma süresi veya mikrodenetleyici bellek kısıtları modellenmemiştir; deneyler doğrudan TCP/MQTT mesajlaşma davranışını ölçmektedir.
 2. **Yerel Kabul (`accepted`) ile Uçtan Uca Teslimat Ayrımı:** Yayıncı tarafında Paho `publish()` çağrısının başarılı dönmesi mesajın yalnızca istemci ağ tamponuna alındığını gösterir; broker kesintisi, abone çevrimdışı durumu veya SQLite yazma hatası nedeniyle uçtan uca teslimat garantisi vermez.
 3. **Saat Senkronizasyonu Hassasiyeti:** Tek yönlü uçtan uca gecikme (`received_at - sent_at`) hesabında farklı fiziksel bilgisayarlar kullanıldığında işletim sistemi saatleri arasındaki milisaniye düzeyindeki kaymalar (clock skew) ölçüm belirsizliği (hatta negatif gecikme örnekleri) oluşturabilir; bu nedenle temel gecikme karşılaştırmaları aynı makine üzerinde doğrulanmalı, çoklu bilgisayar testlerinde saat farkı sınırlama olarak belirtilmelidir.
-4. **Güvenlik Kapsamı:** Kontrollü laboratuvar/LAN testleri için şifresiz TCP (`1883`) ve anonim broker erişimi kullanılmıştır; gerçek bir üretim ortamında TLS şifrelemesi (`8883`) ve istemci kimlik doğrulaması zorunludur.
+4. **Güvenlik Kapsamı:** Kontrollü laboratuvar/LAN testleri için şifresiz TCP (`1883`) ve anonim broker erişimi kullanılmıştır; gerçek bir üretim ortamında bu yapı izinsiz dinleme ve sahte veri enjeksiyonuna açıktır.
+5. **Gelecekteki Geliştirmeler (Remaining Work):** İlerleyen aşamalarda sistemin TLS şifrelemesi (port `8883`) ve istemci kimlik doğrulamasıyla güvenli hale getirilmesi, simüle sensörlerin gerçek ESP32/DHT22 donanım düğümleriyle değiştirilmesi ve çoklu bilgisayar ölçümleri için NTP tabanlı saat senkronizasyonu doğrulaması eklenmesi planlanabilir.
 
 ---
 
@@ -104,4 +108,3 @@ Dört sensörü tek komutla aynı deney parametreleriyle (`--qos`, `--interval`,
 - Eclipse Paho MQTT Python Client v2.x Dokümantasyonu: https://eclipse.dev/paho/files/paho.mqtt.python/html/
 - OASIS MQTT Version 3.1.1 Standardı: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html
 - Python 3 Standart Kütüphane Dokümantasyonu (`argparse`, `subprocess`, `csv`, `uuid`, `datetime`).
-- **AI Desteği Beyanı:** Ortak teknik sözleşmeye (`config.py`, `docs/protocol.md`, `TEAM_GUIDE.md`) uygun olarak `publisher.py`, `run_sensors.py`, birim testleri ve rapor şablonunun yapılandırılmasında AI asistanından (Antigravity) kodlama ve dokümantasyon desteği alınmış; tüm kodlar ve test çıktıları tarafımdan incelenip yerel ortamda doğrulanmıştır.
