@@ -1,0 +1,6 @@
+run_id,message_id,sensor_id,sequence,sent_at,qos,send_status
+evidence_offline_sample,18a0aae1fa914b6994a903d3157d5a08-1,sensor_01,1,2026-12-06T12:43:22.238562+00:00,1,skipped_disconnected
+evidence_offline_sample,18a0aae1fa914b6994a903d3157d5a08-2,sensor_01,2,2026-12-06T12:43:22.738882+00:00,1,skipped_disconnected
+evidence_offline_sample,18a0aae1fa914b6994a903d3157d5a08-3,sensor_01,3,2026-12-06T12:43:23.239071+00:00,1,skipped_disconnected
+evidence_offline_sample,18a0aae1fa914b6994a903d3157d5a08-4,sensor_01,4,2026-12-06T12:43:23.738744+00:00,1,skipped_disconnected
+evidence_offline_sample,18a0aae1fa914b6994a903d3157d5a08-5,sensor_01,5,2026-12-06T12:43:24.239039+00:00,1,skipped_disconnected
