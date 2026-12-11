@@ -1,0 +1,65 @@
+2026-12-11 17:06:18,559 [INFO] Starting publisher | run_id=t1-normal-2s sensor=sensor_04 client_id=publisher-sensor_04 broker=127.0.0.1:1883 topic=sensors/sensor_04/telemetry qos=1 interval=2.0s
+2026-12-11 17:06:18,566 [INFO] Connected to broker 127.0.0.1:1883 | client_id=publisher-sensor_04 reason_code=Success
+2026-12-11 17:06:18,567 [INFO] run=t1-normal-2s | seq=1 | id=bf7dfd401a984568bc6f030e051c94ce-1 | ts=2026-12-11T14:06:18.566860+00:00 | val=1011.61 hPa | qos=1 | status=accepted
+2026-12-11 17:06:20,569 [INFO] run=t1-normal-2s | seq=2 | id=bf7dfd401a984568bc6f030e051c94ce-2 | ts=2026-12-11T14:06:20.568812+00:00 | val=1010.28 hPa | qos=1 | status=accepted
+2026-12-11 17:06:22,570 [INFO] run=t1-normal-2s | seq=3 | id=bf7dfd401a984568bc6f030e051c94ce-3 | ts=2026-12-11T14:06:22.570461+00:00 | val=1011.43 hPa | qos=1 | status=accepted
+2026-12-11 17:06:24,572 [INFO] run=t1-normal-2s | seq=4 | id=bf7dfd401a984568bc6f030e051c94ce-4 | ts=2026-12-11T14:06:24.571549+00:00 | val=1012.91 hPa | qos=1 | status=accepted
+2026-12-11 17:06:26,574 [INFO] run=t1-normal-2s | seq=5 | id=bf7dfd401a984568bc6f030e051c94ce-5 | ts=2026-12-11T14:06:26.573344+00:00 | val=1012.28 hPa | qos=1 | status=accepted
+2026-12-11 17:06:28,574 [INFO] run=t1-normal-2s | seq=6 | id=bf7dfd401a984568bc6f030e051c94ce-6 | ts=2026-12-11T14:06:28.574878+00:00 | val=1013.13 hPa | qos=1 | status=accepted
+2026-12-11 17:06:30,577 [INFO] run=t1-normal-2s | seq=7 | id=bf7dfd401a984568bc6f030e051c94ce-7 | ts=2026-12-11T14:06:30.575997+00:00 | val=1013.43 hPa | qos=1 | status=accepted
+2026-12-11 17:06:32,577 [INFO] run=t1-normal-2s | seq=8 | id=bf7dfd401a984568bc6f030e051c94ce-8 | ts=2026-12-11T14:06:32.577176+00:00 | val=1013.28 hPa | qos=1 | status=accepted
+2026-12-11 17:06:34,579 [INFO] run=t1-normal-2s | seq=9 | id=bf7dfd401a984568bc6f030e051c94ce-9 | ts=2026-12-11T14:06:34.578439+00:00 | val=1012.03 hPa | qos=1 | status=accepted
+2026-12-11 17:06:36,580 [INFO] run=t1-normal-2s | seq=10 | id=bf7dfd401a984568bc6f030e051c94ce-10 | ts=2026-12-11T14:06:36.580047+00:00 | val=1012.78 hPa | qos=1 | status=accepted
+2026-12-11 17:06:38,582 [INFO] run=t1-normal-2s | seq=11 | id=bf7dfd401a984568bc6f030e051c94ce-11 | ts=2026-12-11T14:06:38.581179+00:00 | val=1012.14 hPa | qos=1 | status=accepted
+2026-12-11 17:06:40,567 [INFO] run=t1-normal-2s | seq=12 | id=bf7dfd401a984568bc6f030e051c94ce-12 | ts=2026-12-11T14:06:40.566633+00:00 | val=1012.2 hPa | qos=1 | status=accepted
+2026-12-11 17:06:42,568 [INFO] run=t1-normal-2s | seq=13 | id=bf7dfd401a984568bc6f030e051c94ce-13 | ts=2026-12-11T14:06:42.567783+00:00 | val=1010.87 hPa | qos=1 | status=accepted
+2026-12-11 17:06:44,569 [INFO] run=t1-normal-2s | seq=14 | id=bf7dfd401a984568bc6f030e051c94ce-14 | ts=2026-12-11T14:06:44.569294+00:00 | val=1012.0 hPa | qos=1 | status=accepted
+2026-12-11 17:06:46,571 [INFO] run=t1-normal-2s | seq=15 | id=bf7dfd401a984568bc6f030e051c94ce-15 | ts=2026-12-11T14:06:46.570589+00:00 | val=1011.43 hPa | qos=1 | status=accepted
+2026-12-11 17:06:48,572 [INFO] run=t1-normal-2s | seq=16 | id=bf7dfd401a984568bc6f030e051c94ce-16 | ts=2026-12-11T14:06:48.571934+00:00 | val=1010.09 hPa | qos=1 | status=accepted
+2026-12-11 17:06:50,574 [INFO] run=t1-normal-2s | seq=17 | id=bf7dfd401a984568bc6f030e051c94ce-17 | ts=2026-12-11T14:06:50.573228+00:00 | val=1011.24 hPa | qos=1 | status=accepted
+2026-12-11 17:06:52,574 [INFO] run=t1-normal-2s | seq=18 | id=bf7dfd401a984568bc6f030e051c94ce-18 | ts=2026-12-11T14:06:52.574417+00:00 | val=1010.4 hPa | qos=1 | status=accepted
+2026-12-11 17:06:54,575 [INFO] run=t1-normal-2s | seq=19 | id=bf7dfd401a984568bc6f030e051c94ce-19 | ts=2026-12-11T14:06:54.575346+00:00 | val=1011.8 hPa | qos=1 | status=accepted
+2026-12-11 17:06:56,577 [INFO] run=t1-normal-2s | seq=20 | id=bf7dfd401a984568bc6f030e051c94ce-20 | ts=2026-12-11T14:06:56.576978+00:00 | val=1011.63 hPa | qos=1 | status=accepted
+2026-12-11 17:06:58,579 [INFO] run=t1-normal-2s | seq=21 | id=bf7dfd401a984568bc6f030e051c94ce-21 | ts=2026-12-11T14:06:58.578665+00:00 | val=1010.2 hPa | qos=1 | status=accepted
+2026-12-11 17:07:00,580 [INFO] run=t1-normal-2s | seq=22 | id=bf7dfd401a984568bc6f030e051c94ce-22 | ts=2026-12-11T14:07:00.580243+00:00 | val=1010.45 hPa | qos=1 | status=accepted
+2026-12-11 17:07:02,566 [INFO] run=t1-normal-2s | seq=23 | id=bf7dfd401a984568bc6f030e051c94ce-23 | ts=2026-12-11T14:07:02.565751+00:00 | val=1011.86 hPa | qos=1 | status=accepted
+2026-12-11 17:07:04,568 [INFO] run=t1-normal-2s | seq=24 | id=bf7dfd401a984568bc6f030e051c94ce-24 | ts=2026-12-11T14:07:04.566990+00:00 | val=1010.95 hPa | qos=1 | status=accepted
+2026-12-11 17:07:06,568 [INFO] run=t1-normal-2s | seq=25 | id=bf7dfd401a984568bc6f030e051c94ce-25 | ts=2026-12-11T14:07:06.568215+00:00 | val=1012.26 hPa | qos=1 | status=accepted
+2026-12-11 17:07:08,570 [INFO] run=t1-normal-2s | seq=26 | id=bf7dfd401a984568bc6f030e051c94ce-26 | ts=2026-12-11T14:07:08.569690+00:00 | val=1012.66 hPa | qos=1 | status=accepted
+2026-12-11 17:07:10,572 [INFO] run=t1-normal-2s | seq=27 | id=bf7dfd401a984568bc6f030e051c94ce-27 | ts=2026-12-11T14:07:10.571283+00:00 | val=1011.39 hPa | qos=1 | status=accepted
+2026-12-11 17:07:12,574 [INFO] run=t1-normal-2s | seq=28 | id=bf7dfd401a984568bc6f030e051c94ce-28 | ts=2026-12-11T14:07:12.572796+00:00 | val=1010.99 hPa | qos=1 | status=accepted
+2026-12-11 17:07:14,575 [INFO] run=t1-normal-2s | seq=29 | id=bf7dfd401a984568bc6f030e051c94ce-29 | ts=2026-12-11T14:07:14.574973+00:00 | val=1010.44 hPa | qos=1 | status=accepted
+2026-12-11 17:07:16,578 [INFO] run=t1-normal-2s | seq=30 | id=bf7dfd401a984568bc6f030e051c94ce-30 | ts=2026-12-11T14:07:16.576839+00:00 | val=1010.39 hPa | qos=1 | status=accepted
+2026-12-11 17:07:18,578 [INFO] run=t1-normal-2s | seq=31 | id=bf7dfd401a984568bc6f030e051c94ce-31 | ts=2026-12-11T14:07:18.578425+00:00 | val=1009.98 hPa | qos=1 | status=accepted
+2026-12-11 17:07:20,580 [INFO] run=t1-normal-2s | seq=32 | id=bf7dfd401a984568bc6f030e051c94ce-32 | ts=2026-12-11T14:07:20.579826+00:00 | val=1009.77 hPa | qos=1 | status=accepted
+2026-12-11 17:07:22,565 [INFO] run=t1-normal-2s | seq=33 | id=bf7dfd401a984568bc6f030e051c94ce-33 | ts=2026-12-11T14:07:22.565491+00:00 | val=1011.1 hPa | qos=1 | status=accepted
+2026-12-11 17:07:24,568 [INFO] run=t1-normal-2s | seq=34 | id=bf7dfd401a984568bc6f030e051c94ce-34 | ts=2026-12-11T14:07:24.567223+00:00 | val=1012.48 hPa | qos=1 | status=accepted
+2026-12-11 17:07:26,570 [INFO] run=t1-normal-2s | seq=35 | id=bf7dfd401a984568bc6f030e051c94ce-35 | ts=2026-12-11T14:07:26.569526+00:00 | val=1012.62 hPa | qos=1 | status=accepted
+2026-12-11 17:07:28,572 [INFO] run=t1-normal-2s | seq=36 | id=bf7dfd401a984568bc6f030e051c94ce-36 | ts=2026-12-11T14:07:28.571172+00:00 | val=1011.48 hPa | qos=1 | status=accepted
+2026-12-11 17:07:30,573 [INFO] run=t1-normal-2s | seq=37 | id=bf7dfd401a984568bc6f030e051c94ce-37 | ts=2026-12-11T14:07:30.572896+00:00 | val=1010.97 hPa | qos=1 | status=accepted
+2026-12-11 17:07:32,577 [INFO] run=t1-normal-2s | seq=38 | id=bf7dfd401a984568bc6f030e051c94ce-38 | ts=2026-12-11T14:07:32.574540+00:00 | val=1012.28 hPa | qos=1 | status=accepted
+2026-12-11 17:07:34,577 [INFO] run=t1-normal-2s | seq=39 | id=bf7dfd401a984568bc6f030e051c94ce-39 | ts=2026-12-11T14:07:34.577524+00:00 | val=1011.0 hPa | qos=1 | status=accepted
+2026-12-11 17:07:36,579 [INFO] run=t1-normal-2s | seq=40 | id=bf7dfd401a984568bc6f030e051c94ce-40 | ts=2026-12-11T14:07:36.578850+00:00 | val=1010.19 hPa | qos=1 | status=accepted
+2026-12-11 17:07:38,580 [INFO] run=t1-normal-2s | seq=41 | id=bf7dfd401a984568bc6f030e051c94ce-41 | ts=2026-12-11T14:07:38.580413+00:00 | val=1009.21 hPa | qos=1 | status=accepted
+2026-12-11 17:07:40,567 [INFO] run=t1-normal-2s | seq=42 | id=bf7dfd401a984568bc6f030e051c94ce-42 | ts=2026-12-11T14:07:40.566253+00:00 | val=1009.99 hPa | qos=1 | status=accepted
+2026-12-11 17:07:42,568 [INFO] run=t1-normal-2s | seq=43 | id=bf7dfd401a984568bc6f030e051c94ce-43 | ts=2026-12-11T14:07:42.567981+00:00 | val=1009.95 hPa | qos=1 | status=accepted
+2026-12-11 17:07:44,569 [INFO] run=t1-normal-2s | seq=44 | id=bf7dfd401a984568bc6f030e051c94ce-44 | ts=2026-12-11T14:07:44.569365+00:00 | val=1011.37 hPa | qos=1 | status=accepted
+2026-12-11 17:07:46,572 [INFO] run=t1-normal-2s | seq=45 | id=bf7dfd401a984568bc6f030e051c94ce-45 | ts=2026-12-11T14:07:46.570921+00:00 | val=1010.51 hPa | qos=1 | status=accepted
+2026-12-11 17:07:48,575 [INFO] run=t1-normal-2s | seq=46 | id=bf7dfd401a984568bc6f030e051c94ce-46 | ts=2026-12-11T14:07:48.573022+00:00 | val=1011.69 hPa | qos=1 | status=accepted
+2026-12-11 17:07:50,577 [INFO] run=t1-normal-2s | seq=47 | id=bf7dfd401a984568bc6f030e051c94ce-47 | ts=2026-12-11T14:07:50.575768+00:00 | val=1010.27 hPa | qos=1 | status=accepted
+2026-12-11 17:07:52,579 [INFO] run=t1-normal-2s | seq=48 | id=bf7dfd401a984568bc6f030e051c94ce-48 | ts=2026-12-11T14:07:52.578116+00:00 | val=1010.88 hPa | qos=1 | status=accepted
+2026-12-11 17:07:54,582 [INFO] run=t1-normal-2s | seq=49 | id=bf7dfd401a984568bc6f030e051c94ce-49 | ts=2026-12-11T14:07:54.580305+00:00 | val=1010.2 hPa | qos=1 | status=accepted
+2026-12-11 17:07:56,567 [INFO] run=t1-normal-2s | seq=50 | id=bf7dfd401a984568bc6f030e051c94ce-50 | ts=2026-12-11T14:07:56.566660+00:00 | val=1009.8 hPa | qos=1 | status=accepted
+2026-12-11 17:07:58,569 [INFO] run=t1-normal-2s | seq=51 | id=bf7dfd401a984568bc6f030e051c94ce-51 | ts=2026-12-11T14:07:58.568772+00:00 | val=1009.98 hPa | qos=1 | status=accepted
+2026-12-11 17:08:00,571 [INFO] run=t1-normal-2s | seq=52 | id=bf7dfd401a984568bc6f030e051c94ce-52 | ts=2026-12-11T14:08:00.570835+00:00 | val=1008.73 hPa | qos=1 | status=accepted
+2026-12-11 17:08:02,573 [INFO] run=t1-normal-2s | seq=53 | id=bf7dfd401a984568bc6f030e051c94ce-53 | ts=2026-12-11T14:08:02.572479+00:00 | val=1009.62 hPa | qos=1 | status=accepted
+2026-12-11 17:08:04,575 [INFO] run=t1-normal-2s | seq=54 | id=bf7dfd401a984568bc6f030e051c94ce-54 | ts=2026-12-11T14:08:04.574465+00:00 | val=1010.78 hPa | qos=1 | status=accepted
+2026-12-11 17:08:06,577 [INFO] run=t1-normal-2s | seq=55 | id=bf7dfd401a984568bc6f030e051c94ce-55 | ts=2026-12-11T14:08:06.576297+00:00 | val=1009.7 hPa | qos=1 | status=accepted
+2026-12-11 17:08:08,578 [INFO] run=t1-normal-2s | seq=56 | id=bf7dfd401a984568bc6f030e051c94ce-56 | ts=2026-12-11T14:08:08.578354+00:00 | val=1010.33 hPa | qos=1 | status=accepted
+2026-12-11 17:08:10,580 [INFO] run=t1-normal-2s | seq=57 | id=bf7dfd401a984568bc6f030e051c94ce-57 | ts=2026-12-11T14:08:10.579464+00:00 | val=1011.73 hPa | qos=1 | status=accepted
+2026-12-11 17:08:12,567 [INFO] run=t1-normal-2s | seq=58 | id=bf7dfd401a984568bc6f030e051c94ce-58 | ts=2026-12-11T14:08:12.565646+00:00 | val=1012.85 hPa | qos=1 | status=accepted
+2026-12-11 17:08:14,568 [INFO] run=t1-normal-2s | seq=59 | id=bf7dfd401a984568bc6f030e051c94ce-59 | ts=2026-12-11T14:08:14.567682+00:00 | val=1013.27 hPa | qos=1 | status=accepted
+2026-12-11 17:08:16,570 [INFO] run=t1-normal-2s | seq=60 | id=bf7dfd401a984568bc6f030e051c94ce-60 | ts=2026-12-11T14:08:16.569499+00:00 | val=1012.7 hPa | qos=1 | status=accepted
+2026-12-11 17:08:16,570 [INFO] Completed 60 measurement(s). CSV: C:\Users\Victus\Documents\Codex\2026-12-11\https-github-com-elifgularslan-iot-sensor-2\work\iot-sensor-monitoring\data\experiments\t1-normal-2s\sent_sensor_04.csv
+2026-12-11 17:08:16,570 [WARNING] Disconnected from broker | client_id=publisher-sensor_04 reason_code=Normal disconnection (auto-reconnect active)
+2026-12-11 17:08:16,571 [INFO] Publisher stopped cleanly (sensor_04).

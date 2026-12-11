@@ -1,0 +1,65 @@
+2026-12-11 17:06:18,546 [INFO] Starting publisher | run_id=t1-normal-2s sensor=sensor_02 client_id=publisher-sensor_02 broker=127.0.0.1:1883 topic=sensors/sensor_02/telemetry qos=1 interval=2.0s
+2026-12-11 17:06:18,574 [INFO] Connected to broker 127.0.0.1:1883 | client_id=publisher-sensor_02 reason_code=Success
+2026-12-11 17:06:18,575 [INFO] run=t1-normal-2s | seq=1 | id=3d2674d296c44cbe9eced03cd5ee0b9a-1 | ts=2026-12-11T14:06:18.574857+00:00 | val=36.21 % | qos=1 | status=accepted
+2026-12-11 17:06:20,577 [INFO] run=t1-normal-2s | seq=2 | id=3d2674d296c44cbe9eced03cd5ee0b9a-2 | ts=2026-12-11T14:06:20.576328+00:00 | val=39.34 % | qos=1 | status=accepted
+2026-12-11 17:06:22,579 [INFO] run=t1-normal-2s | seq=3 | id=3d2674d296c44cbe9eced03cd5ee0b9a-3 | ts=2026-12-11T14:06:22.578387+00:00 | val=54.49 % | qos=1 | status=accepted
+2026-12-11 17:06:24,581 [INFO] run=t1-normal-2s | seq=4 | id=3d2674d296c44cbe9eced03cd5ee0b9a-4 | ts=2026-12-11T14:06:24.579571+00:00 | val=37.49 % | qos=1 | status=accepted
+2026-12-11 17:06:26,565 [INFO] run=t1-normal-2s | seq=5 | id=3d2674d296c44cbe9eced03cd5ee0b9a-5 | ts=2026-12-11T14:06:26.565319+00:00 | val=44.91 % | qos=1 | status=accepted
+2026-12-11 17:06:28,568 [INFO] run=t1-normal-2s | seq=6 | id=3d2674d296c44cbe9eced03cd5ee0b9a-6 | ts=2026-12-11T14:06:28.566857+00:00 | val=56.39 % | qos=1 | status=accepted
+2026-12-11 17:06:30,569 [INFO] run=t1-normal-2s | seq=7 | id=3d2674d296c44cbe9eced03cd5ee0b9a-7 | ts=2026-12-11T14:06:30.568857+00:00 | val=44.54 % | qos=1 | status=accepted
+2026-12-11 17:06:32,571 [INFO] run=t1-normal-2s | seq=8 | id=3d2674d296c44cbe9eced03cd5ee0b9a-8 | ts=2026-12-11T14:06:32.570662+00:00 | val=40.58 % | qos=1 | status=accepted
+2026-12-11 17:06:34,572 [INFO] run=t1-normal-2s | seq=9 | id=3d2674d296c44cbe9eced03cd5ee0b9a-9 | ts=2026-12-11T14:06:34.572417+00:00 | val=47.41 % | qos=1 | status=accepted
+2026-12-11 17:06:36,574 [INFO] run=t1-normal-2s | seq=10 | id=3d2674d296c44cbe9eced03cd5ee0b9a-10 | ts=2026-12-11T14:06:36.574026+00:00 | val=33.03 % | qos=1 | status=accepted
+2026-12-11 17:06:38,576 [INFO] run=t1-normal-2s | seq=11 | id=3d2674d296c44cbe9eced03cd5ee0b9a-11 | ts=2026-12-11T14:06:38.575664+00:00 | val=30.04 % | qos=1 | status=accepted
+2026-12-11 17:06:40,578 [INFO] run=t1-normal-2s | seq=12 | id=3d2674d296c44cbe9eced03cd5ee0b9a-12 | ts=2026-12-11T14:06:40.577653+00:00 | val=76.91 % | qos=1 | status=accepted
+2026-12-11 17:06:42,579 [INFO] run=t1-normal-2s | seq=13 | id=3d2674d296c44cbe9eced03cd5ee0b9a-13 | ts=2026-12-11T14:06:42.578791+00:00 | val=34.09 % | qos=1 | status=accepted
+2026-12-11 17:06:44,581 [INFO] run=t1-normal-2s | seq=14 | id=3d2674d296c44cbe9eced03cd5ee0b9a-14 | ts=2026-12-11T14:06:44.580321+00:00 | val=38.18 % | qos=1 | status=accepted
+2026-12-11 17:06:46,566 [INFO] run=t1-normal-2s | seq=15 | id=3d2674d296c44cbe9eced03cd5ee0b9a-15 | ts=2026-12-11T14:06:46.566073+00:00 | val=69.26 % | qos=1 | status=accepted
+2026-12-11 17:06:48,568 [INFO] run=t1-normal-2s | seq=16 | id=3d2674d296c44cbe9eced03cd5ee0b9a-16 | ts=2026-12-11T14:06:48.567928+00:00 | val=79.11 % | qos=1 | status=accepted
+2026-12-11 17:06:50,569 [INFO] run=t1-normal-2s | seq=17 | id=3d2674d296c44cbe9eced03cd5ee0b9a-17 | ts=2026-12-11T14:06:50.569575+00:00 | val=34.64 % | qos=1 | status=accepted
+2026-12-11 17:06:52,570 [INFO] run=t1-normal-2s | seq=18 | id=3d2674d296c44cbe9eced03cd5ee0b9a-18 | ts=2026-12-11T14:06:52.570901+00:00 | val=42.58 % | qos=1 | status=accepted
+2026-12-11 17:06:54,572 [INFO] run=t1-normal-2s | seq=19 | id=3d2674d296c44cbe9eced03cd5ee0b9a-19 | ts=2026-12-11T14:06:54.572338+00:00 | val=66.32 % | qos=1 | status=accepted
+2026-12-11 17:06:56,574 [INFO] run=t1-normal-2s | seq=20 | id=3d2674d296c44cbe9eced03cd5ee0b9a-20 | ts=2026-12-11T14:06:56.573461+00:00 | val=38.9 % | qos=1 | status=accepted
+2026-12-11 17:06:58,576 [INFO] run=t1-normal-2s | seq=21 | id=3d2674d296c44cbe9eced03cd5ee0b9a-21 | ts=2026-12-11T14:06:58.575657+00:00 | val=67.72 % | qos=1 | status=accepted
+2026-12-11 17:07:00,578 [INFO] run=t1-normal-2s | seq=22 | id=3d2674d296c44cbe9eced03cd5ee0b9a-22 | ts=2026-12-11T14:07:00.577234+00:00 | val=46.19 % | qos=1 | status=accepted
+2026-12-11 17:07:02,580 [INFO] run=t1-normal-2s | seq=23 | id=3d2674d296c44cbe9eced03cd5ee0b9a-23 | ts=2026-12-11T14:07:02.579287+00:00 | val=45.08 % | qos=1 | status=accepted
+2026-12-11 17:07:04,565 [INFO] run=t1-normal-2s | seq=24 | id=3d2674d296c44cbe9eced03cd5ee0b9a-24 | ts=2026-12-11T14:07:04.564900+00:00 | val=33.71 % | qos=1 | status=accepted
+2026-12-11 17:07:06,568 [INFO] run=t1-normal-2s | seq=25 | id=3d2674d296c44cbe9eced03cd5ee0b9a-25 | ts=2026-12-11T14:07:06.566681+00:00 | val=54.15 % | qos=1 | status=accepted
+2026-12-11 17:07:08,570 [INFO] run=t1-normal-2s | seq=26 | id=3d2674d296c44cbe9eced03cd5ee0b9a-26 | ts=2026-12-11T14:07:08.568680+00:00 | val=51.78 % | qos=1 | status=accepted
+2026-12-11 17:07:10,572 [INFO] run=t1-normal-2s | seq=27 | id=3d2674d296c44cbe9eced03cd5ee0b9a-27 | ts=2026-12-11T14:07:10.570778+00:00 | val=59.52 % | qos=1 | status=accepted
+2026-12-11 17:07:12,574 [INFO] run=t1-normal-2s | seq=28 | id=3d2674d296c44cbe9eced03cd5ee0b9a-28 | ts=2026-12-11T14:07:12.573325+00:00 | val=70.6 % | qos=1 | status=accepted
+2026-12-11 17:07:14,576 [INFO] run=t1-normal-2s | seq=29 | id=3d2674d296c44cbe9eced03cd5ee0b9a-29 | ts=2026-12-11T14:07:14.574973+00:00 | val=66.38 % | qos=1 | status=accepted
+2026-12-11 17:07:16,578 [INFO] run=t1-normal-2s | seq=30 | id=3d2674d296c44cbe9eced03cd5ee0b9a-30 | ts=2026-12-11T14:07:16.576839+00:00 | val=49.79 % | qos=1 | status=accepted
+2026-12-11 17:07:18,578 [INFO] run=t1-normal-2s | seq=31 | id=3d2674d296c44cbe9eced03cd5ee0b9a-31 | ts=2026-12-11T14:07:18.578932+00:00 | val=77.17 % | qos=1 | status=accepted
+2026-12-11 17:07:20,580 [INFO] run=t1-normal-2s | seq=32 | id=3d2674d296c44cbe9eced03cd5ee0b9a-32 | ts=2026-12-11T14:07:20.580331+00:00 | val=41.3 % | qos=1 | status=accepted
+2026-12-11 17:07:22,565 [INFO] run=t1-normal-2s | seq=33 | id=3d2674d296c44cbe9eced03cd5ee0b9a-33 | ts=2026-12-11T14:07:22.565491+00:00 | val=65.8 % | qos=1 | status=accepted
+2026-12-11 17:07:24,568 [INFO] run=t1-normal-2s | seq=34 | id=3d2674d296c44cbe9eced03cd5ee0b9a-34 | ts=2026-12-11T14:07:24.567223+00:00 | val=73.6 % | qos=1 | status=accepted
+2026-12-11 17:07:26,569 [INFO] run=t1-normal-2s | seq=35 | id=3d2674d296c44cbe9eced03cd5ee0b9a-35 | ts=2026-12-11T14:07:26.568996+00:00 | val=37.62 % | qos=1 | status=accepted
+2026-12-11 17:07:28,571 [INFO] run=t1-normal-2s | seq=36 | id=3d2674d296c44cbe9eced03cd5ee0b9a-36 | ts=2026-12-11T14:07:28.570160+00:00 | val=66.39 % | qos=1 | status=accepted
+2026-12-11 17:07:30,573 [INFO] run=t1-normal-2s | seq=37 | id=3d2674d296c44cbe9eced03cd5ee0b9a-37 | ts=2026-12-11T14:07:30.571860+00:00 | val=44.57 % | qos=1 | status=accepted
+2026-12-11 17:07:32,578 [INFO] run=t1-normal-2s | seq=38 | id=3d2674d296c44cbe9eced03cd5ee0b9a-38 | ts=2026-12-11T14:07:32.574540+00:00 | val=34.18 % | qos=1 | status=accepted
+2026-12-11 17:07:34,580 [INFO] run=t1-normal-2s | seq=39 | id=3d2674d296c44cbe9eced03cd5ee0b9a-39 | ts=2026-12-11T14:07:34.580048+00:00 | val=53.19 % | qos=1 | status=accepted
+2026-12-11 17:07:36,581 [INFO] run=t1-normal-2s | seq=40 | id=3d2674d296c44cbe9eced03cd5ee0b9a-40 | ts=2026-12-11T14:07:36.580858+00:00 | val=64.01 % | qos=1 | status=accepted
+2026-12-11 17:07:38,566 [INFO] run=t1-normal-2s | seq=41 | id=3d2674d296c44cbe9eced03cd5ee0b9a-41 | ts=2026-12-11T14:07:38.565873+00:00 | val=68.62 % | qos=1 | status=accepted
+2026-12-11 17:07:40,567 [INFO] run=t1-normal-2s | seq=42 | id=3d2674d296c44cbe9eced03cd5ee0b9a-42 | ts=2026-12-11T14:07:40.567260+00:00 | val=42.75 % | qos=1 | status=accepted
+2026-12-11 17:07:42,568 [INFO] run=t1-normal-2s | seq=43 | id=3d2674d296c44cbe9eced03cd5ee0b9a-43 | ts=2026-12-11T14:07:42.568501+00:00 | val=49.99 % | qos=1 | status=accepted
+2026-12-11 17:07:44,570 [INFO] run=t1-normal-2s | seq=44 | id=3d2674d296c44cbe9eced03cd5ee0b9a-44 | ts=2026-12-11T14:07:44.569899+00:00 | val=68.25 % | qos=1 | status=accepted
+2026-12-11 17:07:46,572 [INFO] run=t1-normal-2s | seq=45 | id=3d2674d296c44cbe9eced03cd5ee0b9a-45 | ts=2026-12-11T14:07:46.571445+00:00 | val=66.13 % | qos=1 | status=accepted
+2026-12-11 17:07:48,575 [INFO] run=t1-normal-2s | seq=46 | id=3d2674d296c44cbe9eced03cd5ee0b9a-46 | ts=2026-12-11T14:07:48.573022+00:00 | val=39.76 % | qos=1 | status=accepted
+2026-12-11 17:07:50,577 [INFO] run=t1-normal-2s | seq=47 | id=3d2674d296c44cbe9eced03cd5ee0b9a-47 | ts=2026-12-11T14:07:50.575768+00:00 | val=66.58 % | qos=1 | status=accepted
+2026-12-11 17:07:52,579 [INFO] run=t1-normal-2s | seq=48 | id=3d2674d296c44cbe9eced03cd5ee0b9a-48 | ts=2026-12-11T14:07:52.578116+00:00 | val=59.36 % | qos=1 | status=accepted
+2026-12-11 17:07:54,581 [INFO] run=t1-normal-2s | seq=49 | id=3d2674d296c44cbe9eced03cd5ee0b9a-49 | ts=2026-12-11T14:07:54.580305+00:00 | val=45.25 % | qos=1 | status=accepted
+2026-12-11 17:07:56,567 [INFO] run=t1-normal-2s | seq=50 | id=3d2674d296c44cbe9eced03cd5ee0b9a-50 | ts=2026-12-11T14:07:56.566660+00:00 | val=45.89 % | qos=1 | status=accepted
+2026-12-11 17:07:58,569 [INFO] run=t1-normal-2s | seq=51 | id=3d2674d296c44cbe9eced03cd5ee0b9a-51 | ts=2026-12-11T14:07:58.568772+00:00 | val=72.68 % | qos=1 | status=accepted
+2026-12-11 17:08:00,570 [INFO] run=t1-normal-2s | seq=52 | id=3d2674d296c44cbe9eced03cd5ee0b9a-52 | ts=2026-12-11T14:08:00.570298+00:00 | val=36.34 % | qos=1 | status=accepted
+2026-12-11 17:08:02,572 [INFO] run=t1-normal-2s | seq=53 | id=3d2674d296c44cbe9eced03cd5ee0b9a-53 | ts=2026-12-11T14:08:02.571950+00:00 | val=76.18 % | qos=1 | status=accepted
+2026-12-11 17:08:04,574 [INFO] run=t1-normal-2s | seq=54 | id=3d2674d296c44cbe9eced03cd5ee0b9a-54 | ts=2026-12-11T14:08:04.573932+00:00 | val=79.01 % | qos=1 | status=accepted
+2026-12-11 17:08:06,576 [INFO] run=t1-normal-2s | seq=55 | id=3d2674d296c44cbe9eced03cd5ee0b9a-55 | ts=2026-12-11T14:08:06.575727+00:00 | val=33.3 % | qos=1 | status=accepted
+2026-12-11 17:08:08,578 [INFO] run=t1-normal-2s | seq=56 | id=3d2674d296c44cbe9eced03cd5ee0b9a-56 | ts=2026-12-11T14:08:08.577848+00:00 | val=78.92 % | qos=1 | status=accepted
+2026-12-11 17:08:10,580 [INFO] run=t1-normal-2s | seq=57 | id=3d2674d296c44cbe9eced03cd5ee0b9a-57 | ts=2026-12-11T14:08:10.579464+00:00 | val=32.4 % | qos=1 | status=accepted
+2026-12-11 17:08:12,567 [INFO] run=t1-normal-2s | seq=58 | id=3d2674d296c44cbe9eced03cd5ee0b9a-58 | ts=2026-12-11T14:08:12.565646+00:00 | val=72.27 % | qos=1 | status=accepted
+2026-12-11 17:08:14,568 [INFO] run=t1-normal-2s | seq=59 | id=3d2674d296c44cbe9eced03cd5ee0b9a-59 | ts=2026-12-11T14:08:14.567682+00:00 | val=41.88 % | qos=1 | status=accepted
+2026-12-11 17:08:16,570 [INFO] run=t1-normal-2s | seq=60 | id=3d2674d296c44cbe9eced03cd5ee0b9a-60 | ts=2026-12-11T14:08:16.569499+00:00 | val=58.81 % | qos=1 | status=accepted
+2026-12-11 17:08:16,570 [INFO] Completed 60 measurement(s). CSV: C:\Users\Victus\Documents\Codex\2026-12-11\https-github-com-elifgularslan-iot-sensor-2\work\iot-sensor-monitoring\data\experiments\t1-normal-2s\sent_sensor_02.csv
+2026-12-11 17:08:16,571 [WARNING] Disconnected from broker | client_id=publisher-sensor_02 reason_code=Normal disconnection (auto-reconnect active)
+2026-12-11 17:08:16,571 [INFO] Publisher stopped cleanly (sensor_02).

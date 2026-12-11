@@ -1,0 +1,65 @@
+2026-12-11 17:08:33,884 [INFO] Starting publisher | run_id=t2-load-2s sensor=sensor_01 client_id=publisher-sensor_01 broker=127.0.0.1:1883 topic=sensors/sensor_01/telemetry qos=1 interval=2.0s
+2026-12-11 17:08:33,891 [INFO] Connected to broker 127.0.0.1:1883 | client_id=publisher-sensor_01 reason_code=Success
+2026-12-11 17:08:33,892 [INFO] run=t2-load-2s | seq=1 | id=268a03c070274a6d80d24238d6fcc110-1 | ts=2026-12-11T14:08:33.891872+00:00 | val=27.86 °C | qos=1 | status=accepted
+2026-12-11 17:08:35,879 [INFO] run=t2-load-2s | seq=2 | id=268a03c070274a6d80d24238d6fcc110-2 | ts=2026-12-11T14:08:35.878269+00:00 | val=28.46 °C | qos=1 | status=accepted
+2026-12-11 17:08:37,882 [INFO] run=t2-load-2s | seq=3 | id=268a03c070274a6d80d24238d6fcc110-3 | ts=2026-12-11T14:08:37.880995+00:00 | val=30.59 °C | qos=1 | status=accepted
+2026-12-11 17:08:39,884 [INFO] run=t2-load-2s | seq=4 | id=268a03c070274a6d80d24238d6fcc110-4 | ts=2026-12-11T14:08:39.882824+00:00 | val=19.62 °C | qos=1 | status=accepted
+2026-12-11 17:08:41,885 [INFO] run=t2-load-2s | seq=5 | id=268a03c070274a6d80d24238d6fcc110-5 | ts=2026-12-11T14:08:41.884896+00:00 | val=31.12 °C | qos=1 | status=accepted
+2026-12-11 17:08:43,888 [INFO] run=t2-load-2s | seq=6 | id=268a03c070274a6d80d24238d6fcc110-6 | ts=2026-12-11T14:08:43.886594+00:00 | val=30.25 °C | qos=1 | status=accepted
+2026-12-11 17:08:45,890 [INFO] run=t2-load-2s | seq=7 | id=268a03c070274a6d80d24238d6fcc110-7 | ts=2026-12-11T14:08:45.889170+00:00 | val=18.27 °C | qos=1 | status=accepted
+2026-12-11 17:08:47,891 [INFO] run=t2-load-2s | seq=8 | id=268a03c070274a6d80d24238d6fcc110-8 | ts=2026-12-11T14:08:47.891158+00:00 | val=24.17 °C | qos=1 | status=accepted
+2026-12-11 17:08:49,893 [INFO] run=t2-load-2s | seq=9 | id=268a03c070274a6d80d24238d6fcc110-9 | ts=2026-12-11T14:08:49.892724+00:00 | val=27.8 °C | qos=1 | status=accepted
+2026-12-11 17:08:51,880 [INFO] run=t2-load-2s | seq=10 | id=268a03c070274a6d80d24238d6fcc110-10 | ts=2026-12-11T14:08:51.879425+00:00 | val=24.45 °C | qos=1 | status=accepted
+2026-12-11 17:08:53,882 [INFO] run=t2-load-2s | seq=11 | id=268a03c070274a6d80d24238d6fcc110-11 | ts=2026-12-11T14:08:53.881728+00:00 | val=28.25 °C | qos=1 | status=accepted
+2026-12-11 17:08:55,883 [INFO] run=t2-load-2s | seq=12 | id=268a03c070274a6d80d24238d6fcc110-12 | ts=2026-12-11T14:08:55.883485+00:00 | val=24.44 °C | qos=1 | status=accepted
+2026-12-11 17:08:57,886 [INFO] run=t2-load-2s | seq=13 | id=268a03c070274a6d80d24238d6fcc110-13 | ts=2026-12-11T14:08:57.885278+00:00 | val=21.23 °C | qos=1 | status=accepted
+2026-12-11 17:08:59,887 [INFO] run=t2-load-2s | seq=14 | id=268a03c070274a6d80d24238d6fcc110-14 | ts=2026-12-11T14:08:59.887246+00:00 | val=33.98 °C | qos=1 | status=accepted
+2026-12-11 17:09:01,889 [INFO] run=t2-load-2s | seq=15 | id=268a03c070274a6d80d24238d6fcc110-15 | ts=2026-12-11T14:09:01.888581+00:00 | val=31.82 °C | qos=1 | status=accepted
+2026-12-11 17:09:03,891 [INFO] run=t2-load-2s | seq=16 | id=268a03c070274a6d80d24238d6fcc110-16 | ts=2026-12-11T14:09:03.890611+00:00 | val=19.77 °C | qos=1 | status=accepted
+2026-12-11 17:09:05,892 [INFO] run=t2-load-2s | seq=17 | id=268a03c070274a6d80d24238d6fcc110-17 | ts=2026-12-11T14:09:05.892369+00:00 | val=31.19 °C | qos=1 | status=accepted
+2026-12-11 17:09:07,894 [INFO] run=t2-load-2s | seq=18 | id=268a03c070274a6d80d24238d6fcc110-18 | ts=2026-12-11T14:09:07.894136+00:00 | val=26.79 °C | qos=1 | status=accepted
+2026-12-11 17:09:09,881 [INFO] run=t2-load-2s | seq=19 | id=268a03c070274a6d80d24238d6fcc110-19 | ts=2026-12-11T14:09:09.880524+00:00 | val=29.61 °C | qos=1 | status=accepted
+2026-12-11 17:09:11,884 [INFO] run=t2-load-2s | seq=20 | id=268a03c070274a6d80d24238d6fcc110-20 | ts=2026-12-11T14:09:11.882576+00:00 | val=26.2 °C | qos=1 | status=accepted
+2026-12-11 17:09:13,885 [INFO] run=t2-load-2s | seq=21 | id=268a03c070274a6d80d24238d6fcc110-21 | ts=2026-12-11T14:09:13.884512+00:00 | val=33.82 °C | qos=1 | status=accepted
+2026-12-11 17:09:15,886 [INFO] run=t2-load-2s | seq=22 | id=268a03c070274a6d80d24238d6fcc110-22 | ts=2026-12-11T14:09:15.886080+00:00 | val=30.71 °C | qos=1 | status=accepted
+2026-12-11 17:09:17,888 [INFO] run=t2-load-2s | seq=23 | id=268a03c070274a6d80d24238d6fcc110-23 | ts=2026-12-11T14:09:17.887557+00:00 | val=28.85 °C | qos=1 | status=accepted
+2026-12-11 17:09:19,889 [INFO] run=t2-load-2s | seq=24 | id=268a03c070274a6d80d24238d6fcc110-24 | ts=2026-12-11T14:09:19.889334+00:00 | val=19.25 °C | qos=1 | status=accepted
+2026-12-11 17:09:21,891 [INFO] run=t2-load-2s | seq=25 | id=268a03c070274a6d80d24238d6fcc110-25 | ts=2026-12-11T14:09:21.891201+00:00 | val=27.2 °C | qos=1 | status=accepted
+2026-12-11 17:09:23,894 [INFO] run=t2-load-2s | seq=26 | id=268a03c070274a6d80d24238d6fcc110-26 | ts=2026-12-11T14:09:23.893082+00:00 | val=31.85 °C | qos=1 | status=accepted
+2026-12-11 17:09:25,881 [INFO] run=t2-load-2s | seq=27 | id=268a03c070274a6d80d24238d6fcc110-27 | ts=2026-12-11T14:09:25.880014+00:00 | val=21.43 °C | qos=1 | status=accepted
+2026-12-11 17:09:27,882 [INFO] run=t2-load-2s | seq=28 | id=268a03c070274a6d80d24238d6fcc110-28 | ts=2026-12-11T14:09:27.881859+00:00 | val=26.66 °C | qos=1 | status=accepted
+2026-12-11 17:09:29,884 [INFO] run=t2-load-2s | seq=29 | id=268a03c070274a6d80d24238d6fcc110-29 | ts=2026-12-11T14:09:29.883952+00:00 | val=21.29 °C | qos=1 | status=accepted
+2026-12-11 17:09:31,886 [INFO] run=t2-load-2s | seq=30 | id=268a03c070274a6d80d24238d6fcc110-30 | ts=2026-12-11T14:09:31.885657+00:00 | val=33.28 °C | qos=1 | status=accepted
+2026-12-11 17:09:33,887 [INFO] run=t2-load-2s | seq=31 | id=268a03c070274a6d80d24238d6fcc110-31 | ts=2026-12-11T14:09:33.886963+00:00 | val=26.91 °C | qos=1 | status=accepted
+2026-12-11 17:09:35,889 [INFO] run=t2-load-2s | seq=32 | id=268a03c070274a6d80d24238d6fcc110-32 | ts=2026-12-11T14:09:35.888932+00:00 | val=19.07 °C | qos=1 | status=accepted
+2026-12-11 17:09:37,890 [INFO] run=t2-load-2s | seq=33 | id=268a03c070274a6d80d24238d6fcc110-33 | ts=2026-12-11T14:09:37.890523+00:00 | val=23.0 °C | qos=1 | status=accepted
+2026-12-11 17:09:39,892 [INFO] run=t2-load-2s | seq=34 | id=268a03c070274a6d80d24238d6fcc110-34 | ts=2026-12-11T14:09:39.891628+00:00 | val=28.48 °C | qos=1 | status=accepted
+2026-12-11 17:09:41,894 [INFO] run=t2-load-2s | seq=35 | id=268a03c070274a6d80d24238d6fcc110-35 | ts=2026-12-11T14:09:41.893874+00:00 | val=27.84 °C | qos=1 | status=accepted
+2026-12-11 17:09:43,882 [INFO] run=t2-load-2s | seq=36 | id=268a03c070274a6d80d24238d6fcc110-36 | ts=2026-12-11T14:09:43.880651+00:00 | val=30.53 °C | qos=1 | status=accepted
+2026-12-11 17:09:45,883 [INFO] run=t2-load-2s | seq=37 | id=268a03c070274a6d80d24238d6fcc110-37 | ts=2026-12-11T14:09:45.882588+00:00 | val=23.43 °C | qos=1 | status=accepted
+2026-12-11 17:09:47,885 [INFO] run=t2-load-2s | seq=38 | id=268a03c070274a6d80d24238d6fcc110-38 | ts=2026-12-11T14:09:47.884527+00:00 | val=21.06 °C | qos=1 | status=accepted
+2026-12-11 17:09:49,887 [INFO] run=t2-load-2s | seq=39 | id=268a03c070274a6d80d24238d6fcc110-39 | ts=2026-12-11T14:09:49.886086+00:00 | val=28.21 °C | qos=1 | status=accepted
+2026-12-11 17:09:51,888 [INFO] run=t2-load-2s | seq=40 | id=268a03c070274a6d80d24238d6fcc110-40 | ts=2026-12-11T14:09:51.887880+00:00 | val=23.78 °C | qos=1 | status=accepted
+2026-12-11 17:09:53,890 [INFO] run=t2-load-2s | seq=41 | id=268a03c070274a6d80d24238d6fcc110-41 | ts=2026-12-11T14:09:53.889712+00:00 | val=27.99 °C | qos=1 | status=accepted
+2026-12-11 17:09:55,892 [INFO] run=t2-load-2s | seq=42 | id=268a03c070274a6d80d24238d6fcc110-42 | ts=2026-12-11T14:09:55.891812+00:00 | val=20.71 °C | qos=1 | status=accepted
+2026-12-11 17:09:57,879 [INFO] run=t2-load-2s | seq=43 | id=268a03c070274a6d80d24238d6fcc110-43 | ts=2026-12-11T14:09:57.878146+00:00 | val=25.96 °C | qos=1 | status=accepted
+2026-12-11 17:09:59,879 [INFO] run=t2-load-2s | seq=44 | id=268a03c070274a6d80d24238d6fcc110-44 | ts=2026-12-11T14:09:59.879934+00:00 | val=24.73 °C | qos=1 | status=accepted
+2026-12-11 17:10:01,881 [INFO] run=t2-load-2s | seq=45 | id=268a03c070274a6d80d24238d6fcc110-45 | ts=2026-12-11T14:10:01.881304+00:00 | val=20.47 °C | qos=1 | status=accepted
+2026-12-11 17:10:03,883 [INFO] run=t2-load-2s | seq=46 | id=268a03c070274a6d80d24238d6fcc110-46 | ts=2026-12-11T14:10:03.882951+00:00 | val=26.22 °C | qos=1 | status=accepted
+2026-12-11 17:10:05,885 [INFO] run=t2-load-2s | seq=47 | id=268a03c070274a6d80d24238d6fcc110-47 | ts=2026-12-11T14:10:05.884634+00:00 | val=20.44 °C | qos=1 | status=accepted
+2026-12-11 17:10:07,887 [INFO] run=t2-load-2s | seq=48 | id=268a03c070274a6d80d24238d6fcc110-48 | ts=2026-12-11T14:10:07.886282+00:00 | val=31.98 °C | qos=1 | status=accepted
+2026-12-11 17:10:09,889 [INFO] run=t2-load-2s | seq=49 | id=268a03c070274a6d80d24238d6fcc110-49 | ts=2026-12-11T14:10:09.888012+00:00 | val=32.46 °C | qos=1 | status=accepted
+2026-12-11 17:10:11,890 [INFO] run=t2-load-2s | seq=50 | id=268a03c070274a6d80d24238d6fcc110-50 | ts=2026-12-11T14:10:11.889651+00:00 | val=32.44 °C | qos=1 | status=accepted
+2026-12-11 17:10:13,892 [INFO] run=t2-load-2s | seq=51 | id=268a03c070274a6d80d24238d6fcc110-51 | ts=2026-12-11T14:10:13.891484+00:00 | val=29.77 °C | qos=1 | status=accepted
+2026-12-11 17:10:15,879 [INFO] run=t2-load-2s | seq=52 | id=268a03c070274a6d80d24238d6fcc110-52 | ts=2026-12-11T14:10:15.878683+00:00 | val=27.79 °C | qos=1 | status=accepted
+2026-12-11 17:10:17,882 [INFO] run=t2-load-2s | seq=53 | id=268a03c070274a6d80d24238d6fcc110-53 | ts=2026-12-11T14:10:17.880582+00:00 | val=32.31 °C | qos=1 | status=accepted
+2026-12-11 17:10:19,884 [INFO] run=t2-load-2s | seq=54 | id=268a03c070274a6d80d24238d6fcc110-54 | ts=2026-12-11T14:10:19.882786+00:00 | val=18.59 °C | qos=1 | status=accepted
+2026-12-11 17:10:21,886 [INFO] run=t2-load-2s | seq=55 | id=268a03c070274a6d80d24238d6fcc110-55 | ts=2026-12-11T14:10:21.884815+00:00 | val=22.03 °C | qos=1 | status=accepted
+2026-12-11 17:10:23,888 [INFO] run=t2-load-2s | seq=56 | id=268a03c070274a6d80d24238d6fcc110-56 | ts=2026-12-11T14:10:23.886626+00:00 | val=19.29 °C | qos=1 | status=accepted
+2026-12-11 17:10:25,889 [INFO] run=t2-load-2s | seq=57 | id=268a03c070274a6d80d24238d6fcc110-57 | ts=2026-12-11T14:10:25.888752+00:00 | val=27.83 °C | qos=1 | status=accepted
+2026-12-11 17:10:27,891 [INFO] run=t2-load-2s | seq=58 | id=268a03c070274a6d80d24238d6fcc110-58 | ts=2026-12-11T14:10:27.889968+00:00 | val=30.55 °C | qos=1 | status=accepted
+2026-12-11 17:10:29,892 [INFO] run=t2-load-2s | seq=59 | id=268a03c070274a6d80d24238d6fcc110-59 | ts=2026-12-11T14:10:29.891664+00:00 | val=31.47 °C | qos=1 | status=accepted
+2026-12-11 17:10:31,879 [INFO] run=t2-load-2s | seq=60 | id=268a03c070274a6d80d24238d6fcc110-60 | ts=2026-12-11T14:10:31.878412+00:00 | val=33.55 °C | qos=1 | status=accepted
+2026-12-11 17:10:31,879 [INFO] Completed 60 measurement(s). CSV: C:\Users\Victus\Documents\Codex\2026-12-11\https-github-com-elifgularslan-iot-sensor-2\work\iot-sensor-monitoring\data\experiments\t2-load-2s\sent_sensor_01.csv
+2026-12-11 17:10:31,880 [WARNING] Disconnected from broker | client_id=publisher-sensor_01 reason_code=Normal disconnection (auto-reconnect active)
+2026-12-11 17:10:31,880 [INFO] Publisher stopped cleanly (sensor_01).

@@ -1,0 +1,65 @@
+2026-12-11 17:08:33,899 [INFO] Starting publisher | run_id=t2-load-2s sensor=sensor_03 client_id=publisher-sensor_03 broker=127.0.0.1:1883 topic=sensors/sensor_03/telemetry qos=1 interval=2.0s
+2026-12-11 17:08:33,905 [INFO] Connected to broker 127.0.0.1:1883 | client_id=publisher-sensor_03 reason_code=Success
+2026-12-11 17:08:33,906 [INFO] run=t2-load-2s | seq=1 | id=a8e2ba97f75c4263a04c9c83f45da169-1 | ts=2026-12-11T14:08:33.905876+00:00 | val=472.21 lux | qos=1 | status=accepted
+2026-12-11 17:08:35,908 [INFO] run=t2-load-2s | seq=2 | id=a8e2ba97f75c4263a04c9c83f45da169-2 | ts=2026-12-11T14:08:35.907797+00:00 | val=188.4 lux | qos=1 | status=accepted
+2026-12-11 17:08:37,894 [INFO] run=t2-load-2s | seq=3 | id=a8e2ba97f75c4263a04c9c83f45da169-3 | ts=2026-12-11T14:08:37.894002+00:00 | val=677.84 lux | qos=1 | status=accepted
+2026-12-11 17:08:39,895 [INFO] run=t2-load-2s | seq=4 | id=a8e2ba97f75c4263a04c9c83f45da169-4 | ts=2026-12-11T14:08:39.895337+00:00 | val=879.73 lux | qos=1 | status=accepted
+2026-12-11 17:08:41,897 [INFO] run=t2-load-2s | seq=5 | id=a8e2ba97f75c4263a04c9c83f45da169-5 | ts=2026-12-11T14:08:41.896903+00:00 | val=177.62 lux | qos=1 | status=accepted
+2026-12-11 17:08:43,899 [INFO] run=t2-load-2s | seq=6 | id=a8e2ba97f75c4263a04c9c83f45da169-6 | ts=2026-12-11T14:08:43.898117+00:00 | val=138.66 lux | qos=1 | status=accepted
+2026-12-11 17:08:45,900 [INFO] run=t2-load-2s | seq=7 | id=a8e2ba97f75c4263a04c9c83f45da169-7 | ts=2026-12-11T14:08:45.900205+00:00 | val=637.36 lux | qos=1 | status=accepted
+2026-12-11 17:08:47,901 [INFO] run=t2-load-2s | seq=8 | id=a8e2ba97f75c4263a04c9c83f45da169-8 | ts=2026-12-11T14:08:47.901700+00:00 | val=869.96 lux | qos=1 | status=accepted
+2026-12-11 17:08:49,903 [INFO] run=t2-load-2s | seq=9 | id=a8e2ba97f75c4263a04c9c83f45da169-9 | ts=2026-12-11T14:08:49.902782+00:00 | val=651.66 lux | qos=1 | status=accepted
+2026-12-11 17:08:51,905 [INFO] run=t2-load-2s | seq=10 | id=a8e2ba97f75c4263a04c9c83f45da169-10 | ts=2026-12-11T14:08:51.904462+00:00 | val=996.36 lux | qos=1 | status=accepted
+2026-12-11 17:08:53,906 [INFO] run=t2-load-2s | seq=11 | id=a8e2ba97f75c4263a04c9c83f45da169-11 | ts=2026-12-11T14:08:53.905760+00:00 | val=105.11 lux | qos=1 | status=accepted
+2026-12-11 17:08:55,907 [INFO] run=t2-load-2s | seq=12 | id=a8e2ba97f75c4263a04c9c83f45da169-12 | ts=2026-12-11T14:08:55.907038+00:00 | val=255.29 lux | qos=1 | status=accepted
+2026-12-11 17:08:57,909 [INFO] run=t2-load-2s | seq=13 | id=a8e2ba97f75c4263a04c9c83f45da169-13 | ts=2026-12-11T14:08:57.908362+00:00 | val=746.66 lux | qos=1 | status=accepted
+2026-12-11 17:08:59,895 [INFO] run=t2-load-2s | seq=14 | id=a8e2ba97f75c4263a04c9c83f45da169-14 | ts=2026-12-11T14:08:59.894272+00:00 | val=379.14 lux | qos=1 | status=accepted
+2026-12-11 17:09:01,896 [INFO] run=t2-load-2s | seq=15 | id=a8e2ba97f75c4263a04c9c83f45da169-15 | ts=2026-12-11T14:09:01.896102+00:00 | val=829.11 lux | qos=1 | status=accepted
+2026-12-11 17:09:03,898 [INFO] run=t2-load-2s | seq=16 | id=a8e2ba97f75c4263a04c9c83f45da169-16 | ts=2026-12-11T14:09:03.898141+00:00 | val=167.28 lux | qos=1 | status=accepted
+2026-12-11 17:09:05,900 [INFO] run=t2-load-2s | seq=17 | id=a8e2ba97f75c4263a04c9c83f45da169-17 | ts=2026-12-11T14:09:05.899926+00:00 | val=586.83 lux | qos=1 | status=accepted
+2026-12-11 17:09:07,902 [INFO] run=t2-load-2s | seq=18 | id=a8e2ba97f75c4263a04c9c83f45da169-18 | ts=2026-12-11T14:09:07.901672+00:00 | val=681.07 lux | qos=1 | status=accepted
+2026-12-11 17:09:09,904 [INFO] run=t2-load-2s | seq=19 | id=a8e2ba97f75c4263a04c9c83f45da169-19 | ts=2026-12-11T14:09:09.903094+00:00 | val=805.52 lux | qos=1 | status=accepted
+2026-12-11 17:09:11,905 [INFO] run=t2-load-2s | seq=20 | id=a8e2ba97f75c4263a04c9c83f45da169-20 | ts=2026-12-11T14:09:11.904629+00:00 | val=432.41 lux | qos=1 | status=accepted
+2026-12-11 17:09:13,906 [INFO] run=t2-load-2s | seq=21 | id=a8e2ba97f75c4263a04c9c83f45da169-21 | ts=2026-12-11T14:09:13.906053+00:00 | val=400.69 lux | qos=1 | status=accepted
+2026-12-11 17:09:15,908 [INFO] run=t2-load-2s | seq=22 | id=a8e2ba97f75c4263a04c9c83f45da169-22 | ts=2026-12-11T14:09:15.907650+00:00 | val=374.1 lux | qos=1 | status=accepted
+2026-12-11 17:09:17,894 [INFO] run=t2-load-2s | seq=23 | id=a8e2ba97f75c4263a04c9c83f45da169-23 | ts=2026-12-11T14:09:17.893081+00:00 | val=265.26 lux | qos=1 | status=accepted
+2026-12-11 17:09:19,895 [INFO] run=t2-load-2s | seq=24 | id=a8e2ba97f75c4263a04c9c83f45da169-24 | ts=2026-12-11T14:09:19.894849+00:00 | val=231.36 lux | qos=1 | status=accepted
+2026-12-11 17:09:21,897 [INFO] run=t2-load-2s | seq=25 | id=a8e2ba97f75c4263a04c9c83f45da169-25 | ts=2026-12-11T14:09:21.896728+00:00 | val=956.34 lux | qos=1 | status=accepted
+2026-12-11 17:09:23,899 [INFO] run=t2-load-2s | seq=26 | id=a8e2ba97f75c4263a04c9c83f45da169-26 | ts=2026-12-11T14:09:23.898115+00:00 | val=300.75 lux | qos=1 | status=accepted
+2026-12-11 17:09:25,900 [INFO] run=t2-load-2s | seq=27 | id=a8e2ba97f75c4263a04c9c83f45da169-27 | ts=2026-12-11T14:09:25.899567+00:00 | val=441.63 lux | qos=1 | status=accepted
+2026-12-11 17:09:27,902 [INFO] run=t2-load-2s | seq=28 | id=a8e2ba97f75c4263a04c9c83f45da169-28 | ts=2026-12-11T14:09:27.901022+00:00 | val=591.11 lux | qos=1 | status=accepted
+2026-12-11 17:09:29,902 [INFO] run=t2-load-2s | seq=29 | id=a8e2ba97f75c4263a04c9c83f45da169-29 | ts=2026-12-11T14:09:29.902506+00:00 | val=639.01 lux | qos=1 | status=accepted
+2026-12-11 17:09:31,904 [INFO] run=t2-load-2s | seq=30 | id=a8e2ba97f75c4263a04c9c83f45da169-30 | ts=2026-12-11T14:09:31.903892+00:00 | val=146.71 lux | qos=1 | status=accepted
+2026-12-11 17:09:33,906 [INFO] run=t2-load-2s | seq=31 | id=a8e2ba97f75c4263a04c9c83f45da169-31 | ts=2026-12-11T14:09:33.905508+00:00 | val=607.59 lux | qos=1 | status=accepted
+2026-12-11 17:09:35,907 [INFO] run=t2-load-2s | seq=32 | id=a8e2ba97f75c4263a04c9c83f45da169-32 | ts=2026-12-11T14:09:35.906982+00:00 | val=949.12 lux | qos=1 | status=accepted
+2026-12-11 17:09:37,909 [INFO] run=t2-load-2s | seq=33 | id=a8e2ba97f75c4263a04c9c83f45da169-33 | ts=2026-12-11T14:09:37.908564+00:00 | val=652.44 lux | qos=1 | status=accepted
+2026-12-11 17:09:39,895 [INFO] run=t2-load-2s | seq=34 | id=a8e2ba97f75c4263a04c9c83f45da169-34 | ts=2026-12-11T14:09:39.894141+00:00 | val=730.5 lux | qos=1 | status=accepted
+2026-12-11 17:09:41,896 [INFO] run=t2-load-2s | seq=35 | id=a8e2ba97f75c4263a04c9c83f45da169-35 | ts=2026-12-11T14:09:41.895880+00:00 | val=627.59 lux | qos=1 | status=accepted
+2026-12-11 17:09:43,898 [INFO] run=t2-load-2s | seq=36 | id=a8e2ba97f75c4263a04c9c83f45da169-36 | ts=2026-12-11T14:09:43.897079+00:00 | val=462.36 lux | qos=1 | status=accepted
+2026-12-11 17:09:45,899 [INFO] run=t2-load-2s | seq=37 | id=a8e2ba97f75c4263a04c9c83f45da169-37 | ts=2026-12-11T14:09:45.898617+00:00 | val=502.17 lux | qos=1 | status=accepted
+2026-12-11 17:09:47,901 [INFO] run=t2-load-2s | seq=38 | id=a8e2ba97f75c4263a04c9c83f45da169-38 | ts=2026-12-11T14:09:47.900061+00:00 | val=818.69 lux | qos=1 | status=accepted
+2026-12-11 17:09:49,902 [INFO] run=t2-load-2s | seq=39 | id=a8e2ba97f75c4263a04c9c83f45da169-39 | ts=2026-12-11T14:09:49.901619+00:00 | val=301.79 lux | qos=1 | status=accepted
+2026-12-11 17:09:51,903 [INFO] run=t2-load-2s | seq=40 | id=a8e2ba97f75c4263a04c9c83f45da169-40 | ts=2026-12-11T14:09:51.903432+00:00 | val=865.5 lux | qos=1 | status=accepted
+2026-12-11 17:09:53,905 [INFO] run=t2-load-2s | seq=41 | id=a8e2ba97f75c4263a04c9c83f45da169-41 | ts=2026-12-11T14:09:53.904755+00:00 | val=869.06 lux | qos=1 | status=accepted
+2026-12-11 17:09:55,906 [INFO] run=t2-load-2s | seq=42 | id=a8e2ba97f75c4263a04c9c83f45da169-42 | ts=2026-12-11T14:09:55.906329+00:00 | val=195.46 lux | qos=1 | status=accepted
+2026-12-11 17:09:57,908 [INFO] run=t2-load-2s | seq=43 | id=a8e2ba97f75c4263a04c9c83f45da169-43 | ts=2026-12-11T14:09:57.907669+00:00 | val=749.66 lux | qos=1 | status=accepted
+2026-12-11 17:09:59,894 [INFO] run=t2-load-2s | seq=44 | id=a8e2ba97f75c4263a04c9c83f45da169-44 | ts=2026-12-11T14:09:59.893658+00:00 | val=886.78 lux | qos=1 | status=accepted
+2026-12-11 17:10:01,896 [INFO] run=t2-load-2s | seq=45 | id=a8e2ba97f75c4263a04c9c83f45da169-45 | ts=2026-12-11T14:10:01.895318+00:00 | val=274.21 lux | qos=1 | status=accepted
+2026-12-11 17:10:03,897 [INFO] run=t2-load-2s | seq=46 | id=a8e2ba97f75c4263a04c9c83f45da169-46 | ts=2026-12-11T14:10:03.896956+00:00 | val=950.56 lux | qos=1 | status=accepted
+2026-12-11 17:10:05,899 [INFO] run=t2-load-2s | seq=47 | id=a8e2ba97f75c4263a04c9c83f45da169-47 | ts=2026-12-11T14:10:05.898639+00:00 | val=279.09 lux | qos=1 | status=accepted
+2026-12-11 17:10:07,900 [INFO] run=t2-load-2s | seq=48 | id=a8e2ba97f75c4263a04c9c83f45da169-48 | ts=2026-12-11T14:10:07.900287+00:00 | val=875.75 lux | qos=1 | status=accepted
+2026-12-11 17:10:09,903 [INFO] run=t2-load-2s | seq=49 | id=a8e2ba97f75c4263a04c9c83f45da169-49 | ts=2026-12-11T14:10:09.902057+00:00 | val=783.84 lux | qos=1 | status=accepted
+2026-12-11 17:10:11,903 [INFO] run=t2-load-2s | seq=50 | id=a8e2ba97f75c4263a04c9c83f45da169-50 | ts=2026-12-11T14:10:11.903325+00:00 | val=487.98 lux | qos=1 | status=accepted
+2026-12-11 17:10:13,905 [INFO] run=t2-load-2s | seq=51 | id=a8e2ba97f75c4263a04c9c83f45da169-51 | ts=2026-12-11T14:10:13.904516+00:00 | val=914.24 lux | qos=1 | status=accepted
+2026-12-11 17:10:15,906 [INFO] run=t2-load-2s | seq=52 | id=a8e2ba97f75c4263a04c9c83f45da169-52 | ts=2026-12-11T14:10:15.905720+00:00 | val=194.28 lux | qos=1 | status=accepted
+2026-12-11 17:10:17,908 [INFO] run=t2-load-2s | seq=53 | id=a8e2ba97f75c4263a04c9c83f45da169-53 | ts=2026-12-11T14:10:17.907135+00:00 | val=948.94 lux | qos=1 | status=accepted
+2026-12-11 17:10:19,909 [INFO] run=t2-load-2s | seq=54 | id=a8e2ba97f75c4263a04c9c83f45da169-54 | ts=2026-12-11T14:10:19.908713+00:00 | val=898.02 lux | qos=1 | status=accepted
+2026-12-11 17:10:21,894 [INFO] run=t2-load-2s | seq=55 | id=a8e2ba97f75c4263a04c9c83f45da169-55 | ts=2026-12-11T14:10:21.894327+00:00 | val=432.88 lux | qos=1 | status=accepted
+2026-12-11 17:10:23,896 [INFO] run=t2-load-2s | seq=56 | id=a8e2ba97f75c4263a04c9c83f45da169-56 | ts=2026-12-11T14:10:23.895644+00:00 | val=986.49 lux | qos=1 | status=accepted
+2026-12-11 17:10:25,897 [INFO] run=t2-load-2s | seq=57 | id=a8e2ba97f75c4263a04c9c83f45da169-57 | ts=2026-12-11T14:10:25.897264+00:00 | val=933.95 lux | qos=1 | status=accepted
+2026-12-11 17:10:27,899 [INFO] run=t2-load-2s | seq=58 | id=a8e2ba97f75c4263a04c9c83f45da169-58 | ts=2026-12-11T14:10:27.899022+00:00 | val=656.2 lux | qos=1 | status=accepted
+2026-12-11 17:10:29,901 [INFO] run=t2-load-2s | seq=59 | id=a8e2ba97f75c4263a04c9c83f45da169-59 | ts=2026-12-11T14:10:29.900670+00:00 | val=245.57 lux | qos=1 | status=accepted
+2026-12-11 17:10:31,902 [INFO] run=t2-load-2s | seq=60 | id=a8e2ba97f75c4263a04c9c83f45da169-60 | ts=2026-12-11T14:10:31.901929+00:00 | val=524.87 lux | qos=1 | status=accepted
+2026-12-11 17:10:31,902 [INFO] Completed 60 measurement(s). CSV: C:\Users\Victus\Documents\Codex\2026-12-11\https-github-com-elifgularslan-iot-sensor-2\work\iot-sensor-monitoring\data\experiments\t2-load-2s\sent_sensor_03.csv
+2026-12-11 17:10:31,903 [WARNING] Disconnected from broker | client_id=publisher-sensor_03 reason_code=Normal disconnection (auto-reconnect active)
+2026-12-11 17:10:31,903 [INFO] Publisher stopped cleanly (sensor_03).

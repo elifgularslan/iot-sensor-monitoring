@@ -1,0 +1,4 @@
+run_id,scope,qos,generated,accepted,skipped_disconnected,publish_error,other_send_status,received_total,received_unique,duplicates,unmatched_received,received_not_accepted,delivery_rate_generated_pct,missing_rate_generated_pct,delivery_rate_accepted_pct,latency_samples,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_min_ms,latency_max_ms,negative_latency_count,duration_s,generated_rate_mps
+t2-load-2s,overall,1,240,240,0,0,0,240,240,0,0,0,100.000,0.000,100.000,240,2.287,1.119,6.575,0.000,13.015,0,118.026,2.033
+t2-load-1s,overall,1,480,480,0,0,0,480,480,0,0,0,100.000,0.000,100.000,480,4.923,1.517,15.052,0.000,29.058,0,119.039,4.032
+t2-load-025s,overall,1,1920,1920,0,0,0,1920,1920,0,0,0,100.000,0.000,100.000,1920,9.248,8.579,26.073,0.000,53.006,0,119.758,16.032

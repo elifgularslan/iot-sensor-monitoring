@@ -1,0 +1,6 @@
+run_id,scope,qos,generated,accepted,skipped_disconnected,publish_error,other_send_status,received_total,received_unique,duplicates,unmatched_received,received_not_accepted,delivery_rate_generated_pct,missing_rate_generated_pct,delivery_rate_accepted_pct,latency_samples,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_min_ms,latency_max_ms,negative_latency_count,duration_s,generated_rate_mps
+t2-load-025s,overall,1,1920,1920,0,0,0,1920,1920,0,0,0,100.000,0.000,100.000,1920,9.248,8.579,26.073,0.000,53.006,0,119.758,16.032
+t2-load-025s,sensor_01,1,480,480,0,0,0,480,480,0,0,0,100.000,0.000,100.000,480,6.382,1.520,22.298,0.000,34.528,0,119.751,4.008
+t2-load-025s,sensor_02,1,480,480,0,0,0,480,480,0,0,0,100.000,0.000,100.000,480,11.321,10.006,28.060,0.000,46.576,0,119.742,4.009
+t2-load-025s,sensor_03,1,480,480,0,0,0,480,480,0,0,0,100.000,0.000,100.000,480,7.676,8.521,22.603,0.000,37.583,0,119.751,4.008
+t2-load-025s,sensor_04,1,480,480,0,0,0,480,480,0,0,0,100.000,0.000,100.000,480,11.615,9.528,27.561,0.000,53.006,0,119.742,4.009
