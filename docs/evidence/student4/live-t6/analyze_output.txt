@@ -1,0 +1,34 @@
+=== Experiment Summary: t6-sensor04-stop-reconnect (QoS 1) ===
+Directory                 : .\data\experiments\t6-sensor04-stop-reconnect
+Generated (unique IDs)    : 159
+  Accepted (Paho)         : 159
+  Skipped (disconnected)  : 0
+  Publish errors          : 0
+Received total (matched)  : 159
+Received unique (matched) : 159
+Duplicates                : 0
+Unmatched received (other): 0
+Received but not accepted : 0
+Delivery % (generated)    : 100.00%
+Missing %  (generated)*   : 0.00%
+Delivery % (accepted)     : 100.00%
+Latency mean / med / p95  : 1.18 / 0.90 / 2.67 ms (n=159)
+Latency min / max         : 0.66 / 4.55 ms
+Observed duration / rate  : 84.0 s / 1.89 msg/s
+*Missing % (generated) includes unsent measurements (skipped_disconnected/publish_error), not pure IP packet loss.
+
+Per-sensor breakdown:
+Sensor          Gen    Acc   Skip  UniqRcv   Dup  Del%(gen)   Med(ms)   p95(ms)
+sensor_01        43     43      0       43     0     100.00      1.00      1.65
+sensor_02        43     43      0       43     0     100.00      1.25      3.26
+sensor_03        43     43      0       43     0     100.00      0.78      0.93
+sensor_04        30     30      0       30     0     100.00      1.01      2.93
+
+Report Markdown row (TEAM_GUIDE Section 10.2):
+| Run ID | QoS | Generated | Accepted | Skipped/Err | Unique Rcv | Duplicates | Delivery % (gen) | Delivery % (acc) | Median (ms) | p95 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| t6-sensor04-stop-reconnect | 1 | 159 | 159 | 0 | 159 | 0 | 100.00 | 100.00 | 0.90 | 2.67 |
+
+Saved summary CSV : .\data\experiments\t6-sensor04-stop-reconnect\summary.csv
+Saved plot        : .\data\experiments\t6-sensor04-stop-reconnect\plots\delivery_breakdown.png
+Saved plot        : .\data\experiments\t6-sensor04-stop-reconnect\plots\latency_distribution.png

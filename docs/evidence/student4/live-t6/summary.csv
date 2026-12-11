@@ -1,0 +1,6 @@
+run_id,scope,qos,generated,accepted,skipped_disconnected,publish_error,other_send_status,received_total,received_unique,duplicates,unmatched_received,received_not_accepted,delivery_rate_generated_pct,missing_rate_generated_pct,delivery_rate_accepted_pct,latency_samples,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_min_ms,latency_max_ms,negative_latency_count,duration_s,generated_rate_mps
+t6-sensor04-stop-reconnect,overall,1,159,159,0,0,0,159,159,0,0,0,100.000,0.000,100.000,159,1.184,0.904,2.667,0.659,4.551,0,84.025,1.892
+t6-sensor04-stop-reconnect,sensor_01,1,43,43,0,0,0,43,43,0,0,0,100.000,0.000,100.000,43,1.091,0.996,1.645,0.756,2.114,0,84.001,0.512
+t6-sensor04-stop-reconnect,sensor_02,1,43,43,0,0,0,43,43,0,0,0,100.000,0.000,100.000,43,1.564,1.250,3.264,0.659,3.424,0,84.000,0.512
+t6-sensor04-stop-reconnect,sensor_03,1,43,43,0,0,0,43,43,0,0,0,100.000,0.000,100.000,43,0.804,0.782,0.932,0.665,0.995,0,84.000,0.512
+t6-sensor04-stop-reconnect,sensor_04,1,30,30,0,0,0,30,30,0,0,0,100.000,0.000,100.000,30,1.315,1.012,2.933,0.689,4.551,0,83.069,0.361
