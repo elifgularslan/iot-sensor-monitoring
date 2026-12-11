@@ -1,0 +1,44 @@
+{
+  "dashboard_first": {
+    "sensor_01": {
+      "rows": 7,
+      "status": "ONLINE"
+    },
+    "sensor_02": {
+      "rows": 7,
+      "status": "ONLINE"
+    },
+    "sensor_03": {
+      "rows": 7,
+      "status": "ONLINE"
+    },
+    "sensor_04": {
+      "rows": 7,
+      "status": "ONLINE"
+    }
+  },
+  "dashboard_second": {
+    "sensor_01": {
+      "rows": 10,
+      "status": "ONLINE"
+    },
+    "sensor_02": {
+      "rows": 10,
+      "status": "ONLINE"
+    },
+    "sensor_03": {
+      "rows": 10,
+      "status": "ONLINE"
+    },
+    "sensor_04": {
+      "rows": 10,
+      "status": "ONLINE"
+    }
+  },
+  "sqlite_rows_by_sensor": {
+    "sensor_01": 60,
+    "sensor_02": 60,
+    "sensor_03": 60,
+    "sensor_04": 60
+  }
+}

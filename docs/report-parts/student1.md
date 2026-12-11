@@ -1,6 +1,6 @@
 # Öğrenci 1 – Rapor Taslağı ve Bireysel Bölümler
 
-> **Not:** Canlı broker gerektiren T1 ve T2 deney tabloları henüz çalıştırılmadığı için `[DENEY SONRASI DOLDURULACAK]` olarak işaretlenmiştir; gerçek CSV analiz sonuçları alındıktan sonra güncellenecektir.
+> T1 ve T2’nin canlı MQTT ölçümleri 11 Aralık 2026’da Windows üzerinde, aynı bilgisayarda (`127.0.0.1:1883`, Mosquitto 2.0.22, MQTT 3.1.1) `b21f74f` sürümüyle yapıldı.
 
 ---
 
@@ -55,7 +55,7 @@ Dört sensörü tek komutla aynı deney parametreleriyle (`--qos`, `--interval`,
 - **Amaç:** Kesintisiz ağ koşullarında dört eş zamanlı sensör yayınının uçtan uca teslimat oranını, mükerrer mesaj sayısını ve temel gecikme (referans) değerlerini ölçmek.
 - **Başlangıç Koşulları:** Mosquitto broker aktif (`1883`), merkezi subscriber yeni `run_id` ile bağlı ve `SUBACK` almış durumda, dört sensör henüz başlatılmamış.
 - **Sabit Tutulan Parametreler:** 4 sensör (`sensor_01..04`), `QoS = 1`, `interval = 2.0 s` (toplam teorik hız `2 mesaj/s`), yayın süresi `120 s`, bitiş sonrası kuyruk boşalma beklemesi `15 s`.
-- **Adımlar:** Subscriber başlatılır -> `python -m sensors.run_sensors --qos 1 --interval 2 --run-id <run_id>` ile 120 sn yayın yapılır -> Publisher'lar `Ctrl+C` ile temiz kapatılır -> 15 sn beklenip subscriber durdurulur -> `python -m tests.analyze_results --run-id <run_id>` ile metrikler hesaplanır.
+- **Adımlar** Subscriber’ın `SUBACK` kaydı doğrulandıktan sonra dört bağımsız `python -m sensors.publisher` süreci başlatıldı. Her süreçte `--id`, `--qos 1`, `--interval`, `--run-id` ve `--count` kullanıldı. 120 sn yayın penceresi için sensör başına `120 / interval` ölçüm üretildi. Yayıncılar kendiliğinden kapandı. Subscriber 15 sn daha açık tutuldu. Metrikler `python -m tests.analyze_results --run-id <run_id>` ile çıkarıldı.
 - **Beklenen Sonuç:** Bağlantı kesintisi olmayan yerel ortamda üretilen tüm mesajların kayıpsız (%100'e yakın teslimat oranıyla) alınması, mükerrer (duplicate) mesaj oluşmaması veya oluşursa veritabanında tekilleştirilmesi ve düşük/kararlı gecikme görülmesi.
 
 ### 4.2. T2 – Yük Değişimi Deneyi (Lider: Öğrenci 1)
@@ -65,23 +65,25 @@ Dört sensörü tek komutla aynı deney parametreleriyle (`--qos`, `--interval`,
   1. `interval = 2.0 s` (~2 mesaj/sn toplam)
   2. `interval = 1.0 s` (~4 mesaj/sn toplam)
   3. `interval = 0.25 s` (~16 mesaj/sn toplam)
-- **Adımlar:** Her hız kademesi izole bir `run_id` ile 120 sn yayın + 15 sn bitiş bekleme penceresi kurallarıyla çalıştırılır; sonuçlar `python -m tests.analyze_results --compare <run_2s> <run_1s> <run_025s>` komutuyla karşılaştırılır.
+- **Adımlar** T1 ile aynı koşullarda, farklı `run_id` değerleriyle sensör başına sırasıyla 60, 120 ve 480 ölçüm üretildi. `python -m tests.analyze_results --compare <run_2s> <run_1s> <run_025s>` ile üç kademe karşılaştırıldı.
 - **Beklenen Sonuç:** Gönderim aralığı 2 sn'den 1 sn ve 0.25 sn'ye düşürüldüğünde saniyedeki mesaj hızının yaklaşık 2, 4 ve 16 mesaj/sn seviyelerine çıkması; sistem kapasitesi aşılmadığı sürece teslimat oranının korunması ancak artan trafik yoğunluğuyla birlikte uçtan uca p95 gecikmede artış gözlenebilmesi.
 
 ---
 
 ## 5. Findings (T1 ve T2 Sonuçları)
 
-> **[DENEY SONRASI DOLDURULACAK]:** Öğrenci 2'nin broker kurulumu birleştirildikten sonra T1 ve T2 deneyleri çalıştırılacak ve `summary.csv` verileri aşağıdaki tabloya işlenecektir.
+| Deney | Run ID | QoS | Aralık (sn) | Üretilen | Paho kabul | Atlanan/hata | Benzersiz alım | Tekrar | Teslim (%) | Medyan (ms) | p95 (ms) | Benzersiz alım/sn |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| T1 (Normal) | `t1-normal-2s` | 1 | 2,0 | 240 | 240 | 0 | 240 | 0 | 100,00 | 3,918 | 14,811 | 2,00 |
+| T2-A (Yük) | `t2-load-2s` | 1 | 2,0 | 240 | 240 | 0 | 240 | 0 | 100,00 | 1,119 | 6,575 | 2,00 |
+| T2-B (Yük) | `t2-load-1s` | 1 | 1,0 | 480 | 480 | 0 | 480 | 0 | 100,00 | 1,517 | 15,052 | 4,00 |
+| T2-C (Yük) | `t2-load-025s` | 1 | 0,25 | 1920 | 1920 | 0 | 1920 | 0 | 100,00 | 8,579 | 26,073 | 16,00 |
 
-| Deney | Run ID | QoS | Interval (s) | Üretilen | Paho Kabul | Skipped/Hata | Benzersiz Alım | Duplicate | Teslim % (Üretilen) | Medyan Gecikme (ms) | p95 Gecikme (ms) |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| T1 (Normal) | `[TBD]` | 1 | 2.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| T2-A (Yük) | `[TBD]` | 1 | 2.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| T2-B (Yük) | `[TBD]` | 1 | 1.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| T2-C (Yük) | `[TBD]` | 1 | 0.25 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
+T1’de SQLite’a her sensörden 60 ölçüm yazıldı. Yayın sırasında dashboard’un kullandığı canlı veri okuma işlevi iki kez çağrıldı. `sensor_01` 10 kayda çıktı (7 → 10), `sensor_02` 10 kayda çıktı (7 → 10), `sensor_03` 10 kayda çıktı (7 → 10), `sensor_04` 10 kayda çıktı (7 → 10). İkinci okumada dört sensör de `ONLINE` durumundaydı.
 
-- **Gözlenen Yük Etkisi Yorumu:** `[T2 tamamlandığında gerçek medyan/p95 gecikme ve teslimat değişimine göre yazılacak]`
+T2’de benzersiz alım hızı sırasıyla 2, 4, 16 mesaj/sn oldu. Medyan gecikmeler 1,119 / 1,517 / 8,579 ms, p95 gecikmeler 6,575 / 15,052 / 26,073 ms olarak ölçüldü. Yük arttıkça p95 gecikme her kademede yükseldi. Dört koşumda da üretilen tüm mesajlar alındı ve tekrar görülmedi. Her ayar bir kez, aynı bilgisayarda ölçüldü. Bu sonuçlar kullanılan yük düzeyleriyle sınırlıdır.
+
+Teslim oranı `benzersiz alım / üretilen`, alım hızı `benzersiz alım / 120 sn` olarak hesaplandı. Gecikme, üretim ile subscriber’ın ilk alımı arasındaki süredir. Her koşumun SQLite kayıtları alım CSV’sindeki mesaj kimlikleriyle doğrulandı. Ham CSV’ler, süreç logları, `summary.csv`, T2 karşılaştırma grafikleri ve SQLite/dashboard doğrulama çıktıları `docs/evidence/student1/live-t1-t2/` altındadır.
 
 ---
 
@@ -102,9 +104,12 @@ Dört sensörü tek komutla aynı deney parametreleriyle (`--qos`, `--interval`,
 - `sensors/publisher.py`: Dinamik modül yüklemeli ortak MQTT 3.1.1 yayıncısı, oturum tabanlı benzersiz `message_id` üretimi, otomatik yeniden bağlanma ve `sent_<sensor_id>.csv` deney loglayıcısının geliştirilmesi.
 - `sensors/run_sensors.py`: Dört sensörü ayrı süreçler olarak başlatan ve kontrollü sonlandıran çoklu süreç yöneticisinin yazılması.
 - `tests/test_publisher.py`: Sıcaklık aralığı, CLI doğrulaması, protokol şeması ve CSV loglama birim testlerinin yazılması.
-- T1 (Normal çalışma) ve T2 (Yük değişimi) deneylerinin yönetimi ve Rapor Bölüm 1, 3 (publisher) ve 6 metinlerinin hazırlanması.
+- Rapor Bölüm 1, 3 (publisher) ve 6 metinlerinin hazırlanması. T1 ve T2’nin canlı ölçümü ekip adına ayrı olarak yürütüldü.
 
 ### Kullanılan Kaynaklar ve Araçlar
 - Eclipse Paho MQTT Python Client v2.x Dokümantasyonu: https://eclipse.dev/paho/files/paho.mqtt.python/html/
 - OASIS MQTT Version 3.1.1 Standardı: https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html
 - Python 3 Standart Kütüphane Dokümantasyonu (`argparse`, `subprocess`, `csv`, `uuid`, `datetime`).
+
+- Canlı broker için MSYS2’nin Windows Mosquitto paketi kullanıldı. [MSYS2 paket dizini](https://repo.msys2.org/mingw/mingw64/)
+- Canlı T1/T2 koşumlarının otomasyonu ve sonuçların rapora işlenmesi için Codex desteği kullanıldı.

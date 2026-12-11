@@ -1,0 +1,8 @@
+{
+  "sqlite_rows_by_sensor": {
+    "sensor_01": 60,
+    "sensor_02": 60,
+    "sensor_03": 60,
+    "sensor_04": 60
+  }
+}
