@@ -1,6 +1,6 @@
 # Ayşenur Yılmaz – Rapor Taslağı ve Bireysel Bölümler
 
-> Canlı T6 (tek sensör kesintisi ve yeniden bağlanma) ölçümleri 11 Aralık 2026'da Windows üzerinde, aynı bilgisayarda (`127.0.0.1:1883`, Mosquitto 2.0.22, MQTT 3.1.1, Python 3.13.12) `bea9ae8` sürümüyle tamamlandı. Ortak tablodaki T1 ve T2 satırları birleştirilmiş canlı deney kanıtlarından doldurulmuştur; T3 (QoS 0/1) ve T4 (broker kesintisi) satırları ilgili canlı deneyler tamamlandığında eklenecektir.
+> Canlı T6 (tek sensör kesintisi ve yeniden bağlanma) ölçümleri 11 Aralık 2026'da Windows üzerinde, aynı bilgisayarda (`127.0.0.1:1883`, Mosquitto 2.0.22, MQTT 3.1.1, Python 3.13.12) `bea9ae8` sürümüyle tamamlandı. Ortak özet tablosu, `main` dalındaki gerçek canlı deney `summary.csv` dosyalarından (T1, T2, T3, T4 ve T6) derlenmiştir.
 
 ---
 
@@ -83,12 +83,16 @@ Deney loglarını tekrarlanabilir biçimde ölçmek için geliştirilen CLI arac
 | `t2-load-2s` | T2-A Yük | 1 | 2.0 | 240 | 240 | 0 | 240 | 0 | 100.00 | 100.00 | 1.12 | 6.58 |
 | `t2-load-1s` | T2-B Yük | 1 | 1.0 | 480 | 480 | 0 | 480 | 0 | 100.00 | 100.00 | 1.52 | 15.05 |
 | `t2-load-025s` | T2-C Yük | 1 | 0.25 | 1920 | 1920 | 0 | 1920 | 0 | 100.00 | 100.00 | 8.58 | 26.07 |
-| `[T3 TBD]` | T3 QoS 0 / QoS 1 | 0 / 1 | 2.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `[T4 TBD]` | T4 Broker Kesintisi | 1 | 2.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
+| `t3_normal_qos0` | T3-A Normal QoS 0 | 0 | 2.0 | 244 | 244 | 0 | 244 | 0 | 100.00 | 100.00 | 2.02 | 39.61 |
+| `t3_normal_qos1` | T3-A Normal QoS 1 | 1 | 2.0 | 244 | 244 | 0 | 244 | 0 | 100.00 | 100.00 | 1.52 | 11.94 |
+| `t3_offline_qos0` | T3-B Offline Sub QoS 0 | 0 | 2.0 | 244 | 244 | 0 | 204 | 0 | 83.61 | 83.61 | 12.14 | 31.77 |
+| `t3_offline_qos1` | T3-B Offline Sub QoS 1 | 1 | 2.0 | 240 | 240 | 0 | 240 | 0 | 100.00 | 100.00 | 4.02 | 14504.48 |
+| `t4_broker_outage_qos1` | T4 Broker Kesintisi (20s) | 1 | 2.0 | 244 | 200 | 44 | 200 | 0 | 81.97 | 100.00 | 1.02 | 25.34 |
 | `t6-sensor04-stop-reconnect` | T6 Tek Sensör Kesintisi | 1 | 2.0 | 159 | 159 | 0 | 159 | 0 | 100.00 | 100.00 | 0.90 | 2.67 |
 
-- **Hazır Grafikler:**
+- **Hazır Ortak Grafikler:**
   - T2 yük karşılaştırma grafikleri: `docs/evidence/student1/live-t1-t2/t2-comparison/` (`comparison_delivery_rate.png`, `comparison_latency.png`)
+  - T3 QoS 0 vs QoS 1 karşılaştırma grafiği: `docs/evidence/student4/t3_qos_comparison.png`
   - T6 tek sensör kesinti ve durum zaman çizelgesi: `docs/evidence/student4/live-t6/plots/t6_sensor04_timeline.png`, `delivery_breakdown.png`, `latency_distribution.png`
 
 ---
