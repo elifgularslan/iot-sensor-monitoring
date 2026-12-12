@@ -1,0 +1,4 @@
+run_id,message_id,sensor_id,sequence,sent_at,received_at,qos
+t5-live-5cd9168a,t5-live-5cd9168a-first,sensor_03,1,2026-12-12T14:54:39.929187+00:00,2026-12-12T14:54:41.024599+00:00,1
+t5-live-5cd9168a,t5-live-5cd9168a-first,sensor_03,1,2026-12-12T14:54:39.929187+00:00,2026-12-12T14:54:41.160118+00:00,1
+t5-live-5cd9168a,t5-live-5cd9168a-recovery,sensor_03,4,2026-12-12T14:54:41.465867+00:00,2026-12-12T14:54:41.467870+00:00,1
