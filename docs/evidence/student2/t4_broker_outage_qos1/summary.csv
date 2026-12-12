@@ -1,0 +1,6 @@
+run_id,scope,qos,generated,accepted,skipped_disconnected,publish_error,other_send_status,received_total,received_unique,duplicates,unmatched_received,received_not_accepted,delivery_rate_generated_pct,missing_rate_generated_pct,delivery_rate_accepted_pct,latency_samples,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_min_ms,latency_max_ms,negative_latency_count,duration_s,generated_rate_mps
+t4_broker_outage_qos1,overall,1,244,200,44,0,0,200,200,0,0,0,81.967,18.033,100.000,200,5.257,1.022,25.344,0.000,55.302,0,120.024,2.033
+t4_broker_outage_qos1,sensor_01,1,61,50,11,0,0,50,50,0,0,0,81.967,18.033,100.000,50,3.611,0.510,19.492,0.000,43.879,0,120.001,0.508
+t4_broker_outage_qos1,sensor_02,1,61,50,11,0,0,50,50,0,0,0,81.967,18.033,100.000,50,0.780,1.011,1.574,0.000,7.980,0,119.997,0.508
+t4_broker_outage_qos1,sensor_03,1,61,50,11,0,0,50,50,0,0,0,81.967,18.033,100.000,50,5.460,1.012,24.174,0.000,39.274,0,119.998,0.508
+t4_broker_outage_qos1,sensor_04,1,61,50,11,0,0,50,50,0,0,0,81.967,18.033,100.000,50,11.178,7.995,36.263,0.000,55.302,0,119.998,0.508
