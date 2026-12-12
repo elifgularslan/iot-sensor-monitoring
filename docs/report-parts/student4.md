@@ -1,6 +1,6 @@
 # Ayşenur Yılmaz – Rapor Taslağı ve Bireysel Bölümler
 
-> **Not:** Canlı broker ve tam sistem entegrasyonu gerektiren T6 (tek sensör kesintisi/reconnect) ve ortak T1–T5 deney tabloları/grafikleri henüz çalıştırılmadığı için `[DENEY SONRASI DOLDURULACAK]` olarak işaretlenmiştir; gerçek deney CSV'leri ve dashboard gözlemleri alındıktan sonra güncellenecektir.
+> Canlı T6 (tek sensör kesintisi ve yeniden bağlanma) ölçümleri 11 Aralık 2026'da Windows üzerinde, aynı bilgisayarda (`127.0.0.1:1883`, Mosquitto 2.0.22, MQTT 3.1.1, Python 3.13.12) `bea9ae8` sürümüyle tamamlandı. Ortak özet tablosu, `main` dalındaki gerçek canlı deney `summary.csv` dosyalarından (T1, T2, T3, T4 ve T6) derlenmiştir.
 
 ---
 
@@ -48,46 +48,61 @@ Deney loglarını tekrarlanabilir biçimde ölçmek için geliştirilen CLI arac
 
 ### 4.1. T6 – Tekil Sensör Kesintisi ve Yeniden Bağlanma (Sorumlu: Ayşenur Yılmaz)
 - **Amaç:** Dört sensör aktif yayın yaparken yalnızca tek bir sensörün durdurulmasının dashboard tarafından ne kadar sürede `OFFLINE` olarak tespit edildiğini, diğer üç sensörün kesintisiz devam edip etmediğini ve durdurulan sensör yeniden başlatıldığında yeni `message_id` oturumuyla ne kadar sürede `ONLINE` durumuna döndüğünü ölçmek.
-- **Başlangıç Koşulları:** Mosquitto broker aktif (`1883`), merkezi subscriber yeni `run_id` ile bağlı ve `SUBACK` almış, dört sensör birbirinden bağımsız dört ayrı terminalde (`python -m sensors.publisher --id sensor_0X --qos 1 --interval 2 --run-id <run_id>`) çalışır durumda ve dashboard (`http://localhost:8501`) tüm kartları `ONLINE` gösteriyor.
+- **Başlangıç Koşulları:** Mosquitto 2.0.22 broker aktif (`127.0.0.1:1883`), merkezi subscriber `t6-sensor04-stop-reconnect` etiketiyle bağlı ve `SUBACK` almış, dört sensör birbirinden bağımsız dört ayrı süreç olarak (`python -m sensors.publisher --id sensor_0X --qos 1 --interval 2 --run-id t6-sensor04-stop-reconnect`) çalışır durumda ve dashboard veri okuyucusu (`load_dashboard_data`) 2 sn periyotla yoklama yapıyor.
 - **Değiştirilen Tek Değişken:** Yalnızca `sensor_04` (basınç) yayıncı sürecinin kontrollü durdurulması ve yeniden başlatılması.
-- **Adımlar:**
-  1. Dört sensör en az 30 sn normal yayın yapar; tüm kartların `ONLINE` olduğu doğrulanır.
-  2. Yalnızca `sensor_04` terminali `Ctrl+C` ile durdurulur; son benzersiz `received_at` zamanı kaydedilir.
-  3. Dashboard izlenir; `sensor_04` kartının `OFFLINE` durumuna geçtiği gerçek saat kaydedilir. Diğer üç sensörün güncellenmeye devam ettiği kontrol edilir.
-  4. `sensor_04` aynı `--run-id` ile yeniden başlatılır (`python -m sensors.publisher --id sensor_04 --qos 1 --interval 2 --run-id <run_id>`). İlk yeni alım zamanı ve dashboard'un `ONLINE` gösterdiği zaman kaydedilir.
-  5. Deney sonunda tüm sensörler durdurulur, 15 sn bekleme penceresi sonrası `python -m tests.analyze_results --run-id <run_id>` ile loglar doğrulanır.
-- **Beklenen Sonuç:** `OFFLINE_TIMEOUT = 10 s` eşiği ve `2 s` dashboard yenileme periyodu nedeniyle `sensor_04` kartının son alımdan yaklaşık `10–12 s` (artı işlem/ağ gecikmesi) sonra `OFFLINE` olması; diğer üç sensörün hiç etkilenmemesi; yeniden başlatma sonrası yeni süreç UUID'si sayesinde `message_id` çakışması yaşanmadan veri akışının ve `ONLINE` durumunun geri dönmesi ve geçmiş grafiğinde kesinti süresince veri boşluğu görünmesi.
+- **Uygulanan Adımlar:**
+  1. Dört sensör `18:21:21 UTC` itibarıyla 30 sn normal yayın yaptı; tüm kartların `ONLINE` olduğu doğrulandı.
+  2. `t = 30.1 s` (`18:21:51.321 UTC`) anında yalnızca `sensor_04` süreci sonlandırıldı; `sensor_01`, `sensor_02`, `sensor_03`, broker ve subscriber çalışmaya devam etti.
+  3. 2 sn'lik dashboard yoklamalarıyla `sensor_04` kartının `OFFLINE` geçiş zamanı ve diğer üç sensörün kesintisizliği kaydedildi.
+  4. `t = 55.1 s` (`18:22:16.338 UTC`) anında `sensor_04` aynı `--run-id` ile yeniden başlatıldı; ilk yeni alım zamanı, yeni oturum UUID'si ve `ONLINE` dönüş zamanı kaydedildi.
+  5. `t = 85 s` sonunda tüm yayıncılar durduruldu, 15 sn kuyruk boşalma penceresi beklendi, ardından `python -m tests.analyze_results --run-id t6-sensor04-stop-reconnect` çalıştırıldı.
+- **Beklenen Sonuç:** `OFFLINE_TIMEOUT = 10 s` eşiği ve `2 s` yenileme periyodu nedeniyle `sensor_04` kartının son alımdan yaklaşık `10–12 s` sonra `OFFLINE` olması; diğer üç sensörün hiç etkilenmemesi; yeniden başlatma sonrası yeni süreç UUID'si sayesinde `message_id` çakışması yaşanmadan veri akışının ve `ONLINE` durumunun hızla geri dönmesi ve geçmiş grafiğinde kesinti süresince net veri boşluğu görünmesi.
 
 ---
 
-## 5. Findings (T6 ve Birleştirilmiş Deney Tabloları / Grafikler)
+## 5. Findings (T6 Sonuçları ve Birleştirilmiş Deney Tablosu)
 
-> **[DENEY SONRASI DOLDURULACAK]:** Tüm ekip modülleri (broker kurulumu dahil) birleştirilip T1–T6 deneyleri çalıştırıldıktan sonra `tests/analyze_results.py` çıktıları ve dashboard gözlemleri aşağıdaki tablolara ve grafiklere işlenecektir.
+### 5.1. T6 Tek Sensör Kesintisi ve Toparlanma Zaman Çizelgesi (`t6-sensor04-stop-reconnect`)
 
-### 5.1. T6 Tek Sensör Kesintisi ve Toparlanma Zaman Çizelgesi
-| Sensör / Arıza | Son Alım Zamanı (UTC) | `OFFLINE` Görüldü (UTC) | Tespit Süresi (s) | Yeniden Başlatma (UTC) | İlk Yeni Alım (UTC) | `ONLINE` Görüldü (UTC) |
-|---|---|---|---|---|---|---|
-| `sensor_04` durdurma (T6) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| Broker kesintisi (T4 gözlemi) | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
+| Sensör / Arıza | Son Alım Zamanı (UTC) | `OFFLINE` Görüldü (UTC) | Tespit Süresi (s) | Yeniden Başlatma (UTC) | İlk Yeni Alım (UTC) | `ONLINE` Görüldü (UTC) | Toparlanma (s) |
+|---|---|---|---|---|---|---|---|
+| `sensor_04` durdurma (T6) | `18:21:49.414` | `18:22:01.305` | `11.891` *(durdurma komutundan `9.984`)* | `18:22:16.338` | `18:22:16.482` | `18:22:17.345` | `1.007` *(ilk alımdan `0.863`)* |
+| Broker kesintisi (T4 gözlemi) | `[T4 DENEYİ SONRASI]` | `[T4 DENEYİ SONRASI]` | `[T4 DENEYİ SONRASI]` | `[T4 DENEYİ SONRASI]` | `[T4 DENEYİ SONRASI]` | `[T4 DENEYİ SONRASI]` | `[T4 DENEYİ SONRASI]` |
 
-### 5.2. Ortak Deney Özet Tablosu (T1–T4, `analyze_results.py` Çıktısı)
+- **Gözlenen T6 Yorumu:**
+  1. **Beklenen pencere içinde `OFFLINE` tespiti:** `sensor_04` son ölçümünü `18:21:49.414 UTC`'de teslim ettikten sonra durduruldu. Dashboard 2 sn'lik yoklamasıyla `18:22:01.305 UTC` anında — son benzersiz alımdan tam **`11.891 s`** sonra — `sensor_04`'ü `OFFLINE` olarak raporladı. Bu değer `OFFLINE_TIMEOUT = 10 s` + `2 s` yenileme periyodu nedeniyle öngörülen `10–12 s` aralığıyla birebir örtüşmektedir.
+  2. **Diğer üç sensörde sıfır kesinti:** `sensor_01`, `sensor_02` ve `sensor_03` tüm deney boyunca kesintisiz **`ONLINE`** kaldı ve her biri `43/43` (%100) ölçümü SQLite'a yazdı. Bu sonuç, tek sensör arızasının broker kesintisinden (T4) farklı olarak sistemin geri kalanını etkilemediğini doğrulamaktadır.
+  3. **Çakışmasız yeniden bağlanma ve hızlı toparlanma:** `sensor_04` yaklaşık 25 saniyelik boşluğun ardından aynı `--run-id` ile yeniden başlatıldığında farklı bir oturum UUID'si (`65d29ba3afcc445995df25f8c85f69a0`, önceki oturum: `f47a82a8a7a248559ee897a27538923f`) üretti; bu sayede `sequence` 1'den başlamasına rağmen 30 ölçümün tamamı benzersiz `message_id` ile kaydedildi (`0` duplicate). Yeniden başlatmadan `0.144 s` sonra ilk yeni ölçüm ulaştı ve `1.007 s` içinde dashboard tekrar `ONLINE` durumuna geçti.
+  4. **Kanıtlar:** Tüm ham CSV'ler, `dashboard_timeline.csv`, `t6_events.json`, canlı `pytest.log` (`38 passed in 3.61s`) ve grafikler (`t6_sensor04_timeline.png`, `delivery_breakdown.png`, `latency_distribution.png`) `docs/evidence/student4/live-t6/` altındadır.
+
+### 5.2. Ortak Deney Özet Tablosu (`tests/analyze_results.py` Çıktıları)
+
 | Run ID | Senaryo | QoS | Interval (s) | Üretilen | Paho Kabul | Skipped/Hata | Benzersiz Alım | Duplicate | Teslim % (Üretilen) | Teslim % (Kabul) | Medyan (ms) | p95 (ms) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `[TBD]` | T1 Normal | 1 | 2.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `[TBD]` | T2 Yük (1s / 0.25s) | 1 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `[TBD]` | T3 QoS 0 / QoS 1 | 0 / 1 | 2.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
-| `[TBD]` | T4 Broker Kesintisi | 1 | 2.0 | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` | `[TBD]` |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `t1-normal-2s` | T1 Normal | 1 | 2.0 | 240 | 240 | 0 | 240 | 0 | 100.00 | 100.00 | 3.92 | 14.81 |
+| `t2-load-2s` | T2-A Yük | 1 | 2.0 | 240 | 240 | 0 | 240 | 0 | 100.00 | 100.00 | 1.12 | 6.58 |
+| `t2-load-1s` | T2-B Yük | 1 | 1.0 | 480 | 480 | 0 | 480 | 0 | 100.00 | 100.00 | 1.52 | 15.05 |
+| `t2-load-025s` | T2-C Yük | 1 | 0.25 | 1920 | 1920 | 0 | 1920 | 0 | 100.00 | 100.00 | 8.58 | 26.07 |
+| `t3_normal_qos0` | T3-A Normal QoS 0 | 0 | 2.0 | 244 | 244 | 0 | 244 | 0 | 100.00 | 100.00 | 2.02 | 39.61 |
+| `t3_normal_qos1` | T3-A Normal QoS 1 | 1 | 2.0 | 244 | 244 | 0 | 244 | 0 | 100.00 | 100.00 | 1.52 | 11.94 |
+| `t3_offline_qos0` | T3-B Offline Sub QoS 0 | 0 | 2.0 | 244 | 244 | 0 | 204 | 0 | 83.61 | 83.61 | 12.14 | 31.77 |
+| `t3_offline_qos1` | T3-B Offline Sub QoS 1 | 1 | 2.0 | 240 | 240 | 0 | 240 | 0 | 100.00 | 100.00 | 4.02 | 14504.48 |
+| `t4_broker_outage_qos1` | T4 Broker Kesintisi (20s) | 1 | 2.0 | 244 | 200 | 44 | 200 | 0 | 81.97 | 100.00 | 1.02 | 25.34 |
+| `t6-sensor04-stop-reconnect` | T6 Tek Sensör Kesintisi | 1 | 2.0 | 159 | 159 | 0 | 159 | 0 | 100.00 | 100.00 | 0.90 | 2.67 |
 
-- **Planlanan Ortak Grafikler:** T2 aralığa göre p95 gecikme ve teslimat oranı, T3 QoS 0/1 senaryo karşılaştırması, T6 tek sensör kesinti ve geri dönüş grafiği / ekran görüntüleri (`docs/evidence/student4/`).
+- **Hazır Ortak Grafikler:**
+  - T2 yük karşılaştırma grafikleri: `docs/evidence/student1/live-t1-t2/t2-comparison/` (`comparison_delivery_rate.png`, `comparison_latency.png`)
+  - T3 QoS 0 vs QoS 1 karşılaştırma grafiği: `docs/evidence/student4/t3_qos_comparison.png`
+  - T6 tek sensör kesinti ve durum zaman çizelgesi: `docs/evidence/student4/live-t6/plots/t6_sensor04_timeline.png`, `delivery_breakdown.png`, `latency_distribution.png`
 
 ---
 
 ## 6. Evaluation ve Sınırlamalar (Dashboard, Güncellik ve Analiz Katkısı)
 
-1. **Gözlenen `OFFLINE` Tespiti ≠ Fiziksel Kapanma Kanıtı:** Zaman aşımı (`received_at` > 10 s) yalnızca merkezi veritabanına yeni benzersiz ölçüm ulaşmadığını gösterir. Bu durum tek bir sensörün durmasından kaynaklanabileceği gibi, ağ kopması, Mosquitto broker kesintisi (T4'te dört kartın aynı anda `OFFLINE` olması) veya subscriber arızasından da kaynaklanabilir. MQTT'nin yerleşik **Last Will and Testament (LWT)** mekanizması beklenmedik TCP kopmalarını broker tarafında hızlıca duyurabilir; ancak süreç donup TCP bağlantısı açık kaldığında veri üretimi dursa bile LWT tetiklenmeyeceği için bu projede uçtan uca veri akışını doğrudan ölçen timeout yaklaşımı tercih edilmiştir.
-2. **Tespit Gecikmesinin Alt Sınırı:** `OFFLINE_TIMEOUT = 10 s` eşiği ile dashboard'un `2 s` yenileme aralığı birleştiğinde, gerçek kesinti anı ile ekranda `OFFLINE` görünmesi arasında teorik olarak en az `10–12 s` (artı ağ/işlem süresi) gözlem gecikmesi oluşur.
+1. **Gözlenen `OFFLINE` Tespiti ≠ Fiziksel Kapanma Kanıtı:** Zaman aşımı (`received_at` > 10 s) yalnızca merkezi veritabanına yeni benzersiz ölçüm ulaşmadığını gösterir. Bu durum T6'daki gibi tek bir sensörün durmasından kaynaklanabileceği gibi, ağ kopması, Mosquitto broker kesintisi (T4'te dört kartın aynı anda `OFFLINE` olması) veya subscriber arızasından da kaynaklanabilir. MQTT'nin yerleşik **Last Will and Testament (LWT)** mekanizması beklenmedik TCP kopmalarını broker tarafında hızlıca duyurabilir; ancak süreç donup TCP bağlantısı açık kaldığında veri üretimi dursa bile LWT tetiklenmeyeceği için bu projede uçtan uca veri akışını doğrudan ölçen timeout yaklaşımı tercih edilmiştir.
+2. **Tespit Gecikmesinin Alt Sınırı:** `OFFLINE_TIMEOUT = 10 s` eşiği ile dashboard'un `2 s` yenileme aralığı birleştiğinde, gerçek kesinti anı ile ekranda `OFFLINE` görünmesi arasında teorik olarak en az `10–12 s` gözlem gecikmesi oluşur (T6 deneyinde ölçülen `11.891 s` bu modeli doğrudan doğrulamıştır).
 3. **Saat Senkronizasyonu ve `STALE DATA` / Gecikme Hassasiyeti:** Farklı fiziksel bilgisayarlarda yapılan LAN testlerinde işletim sistemi saatleri tam eşzamanlı değilse `sent_at` yaşı ve tek yönlü uçtan uca gecikme (`received_at - sent_at`) birkaç milisaniye ila saniye düzeyinde sapabilir (hatta negatif değer üretebilir). `dashboard/app.py` ve `tests/analyze_results.py` bu tür saat kaymalarını gizlemek yerine uyarı olarak gösterir.
-4. **Alım Logu ile Veritabanı Kalıcılığı Ayrımı:** `tests/analyze_results.py` teslimat oranını `received.csv` ham alım kayıtlarından hesaplar; SQLite yazma hatası oluşması durumunda `received.csv` satırı veritabanına kalıcı yazım garantisi anlamına gelmez (ayrıca `subscriber_errors.log` kontrol edilmelidir).
+4. **Alım Logu ile Veritabanı Kalıcılığı Ayrımı:** `tests/analyze_results.py` teslimat oranını `received.csv` ham alım kayıtlarından hesaplar; SQLite yazma hatası oluşması durumunda `received.csv` satırı veritabanına kalıcı yazım garantisi anlamına gelmez (T6'da SQLite satır sayıları `received.csv` ile ayrıca doğrulanmıştır).
 
 ---
 
@@ -98,7 +113,7 @@ Deney loglarını tekrarlanabilir biçimde ölçmek için geliştirilen CLI arac
 - `dashboard/app.py` ve `dashboard/demo_data.py`: Salt-okunur SQLite erişimli, 4 sensör kartlı, ayrı geçmiş grafikli, `NO DATA / ONLINE / OFFLINE / STALE DATA` ve saat kayması tespitli, 2 saniye otomatik yenilemeli Streamlit dashboard'unun ve izole demo veritabanı üreticisinin geliştirilmesi.
 - `tests/analyze_results.py`: Ortak CSV deney loglarından `message_id` bazlı teslimat, duplicate, ilk varış gecikmesi (`mean / median / p95`), `summary.csv`, Markdown tablo ve Matplotlib karşılaştırma grafikleri üreten analiz aracının geliştirilmesi.
 - `tests/test_dashboard.py`: Sensör, dashboard durum/sıralama mantığı ve analiz scripti için 11 birim testinin yazılması ve çapraz modül entegrasyonunun doğrulanması.
-- PR incelemeleri (`feature/backend` onay/merge ve `feature/publisher` uyumluluk kontrolü), T6 deney liderliği ve ortak sonuç grafik/rapor katkıları.
+- PR incelemeleri (`feature/backend`, `feature/publisher`, `docs/student1-live-experiments`), canlı T6 deneyinin yürütülmesi (`docs/evidence/student4/live-t6/`), zaman çizelgesi grafiği ve ortak sonuç/rapor katkıları.
 
 ### Kullanılan Kaynaklar, Kütüphaneler ve Araçlar
 - Streamlit `st.fragment` Dokümantasyonu: https://docs.streamlit.io/develop/api-reference/execution-flow/st.fragment
@@ -106,4 +121,5 @@ Deney loglarını tekrarlanabilir biçimde ölçmek için geliştirilen CLI arac
 - Pandas Dokümantasyonu: https://pandas.pydata.org/docs/
 - Matplotlib Dokümantasyonu: https://matplotlib.org/stable/
 - pytest Dokümantasyonu: https://docs.pytest.org/
-- **Yapay Zeka Destek Beyanı:** Kodlama, birim test tasarımı, çapraz modül uyumluluk doğrulaması ve rapor taslağı düzenlemesinde yapay zeka asistanından faydalanılmıştır; üretilen tüm kodlar, testler ve çıktılar tarafımdan incelenip çalıştırılarak doğrulanmıştır.
+- Canlı broker için MSYS2 Windows Mosquitto (`2.0.22`) paketi kullanılmıştır.
+- **Yapay Zeka Destek Beyanı:** Kodlama, birim test tasarımı, canlı T6 deney otomasyonu ve rapor taslağı düzenlemesinde yapay zeka asistanından faydalanılmıştır; üretilen tüm kodlar, testler ve deney çıktıları tarafımdan incelenip çalıştırılarak doğrulanmıştır.
