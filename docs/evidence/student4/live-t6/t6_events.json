@@ -1,0 +1,26 @@
+{
+  "run_id": "t6-sensor04-stop-reconnect",
+  "experiment_started_utc": "2026-12-11T18:21:21.245521+00:00",
+  "sensor04_stopped_utc": "2026-12-11T18:21:51.321178+00:00",
+  "sensor04_last_recv_before_stop_utc": "2026-12-11T18:21:49.413998+00:00",
+  "offline_detected_utc": "2026-12-11T18:22:01.304705+00:00",
+  "detection_from_last_recv_s": 11.891,
+  "detection_from_stop_cmd_s": 9.984,
+  "sensor04_restarted_utc": "2026-12-11T18:22:16.338478+00:00",
+  "first_new_arrival_after_restart_utc": "2026-12-11T18:22:16.482095+00:00",
+  "online_recovered_utc": "2026-12-11T18:22:17.345112+00:00",
+  "recovery_from_restart_s": 1.007,
+  "recovery_from_first_arrival_s": 0.863,
+  "other_sensors_always_online_after_warmup": true,
+  "sqlite_rows_by_sensor": {
+    "sensor_01": 43,
+    "sensor_02": 43,
+    "sensor_03": 43,
+    "sensor_04": 30
+  },
+  "sensor04_distinct_session_uuids": [
+    "f47a82a8a7a248559ee897a27538923f",
+    "65d29ba3afcc445995df25f8c85f69a0"
+  ],
+  "sensor04_unique_message_ids": true
+}
