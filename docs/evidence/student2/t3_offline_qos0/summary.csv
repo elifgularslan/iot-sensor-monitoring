@@ -1,0 +1,6 @@
+run_id,scope,qos,generated,accepted,skipped_disconnected,publish_error,other_send_status,received_total,received_unique,duplicates,unmatched_received,received_not_accepted,delivery_rate_generated_pct,missing_rate_generated_pct,delivery_rate_accepted_pct,latency_samples,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_min_ms,latency_max_ms,negative_latency_count,duration_s,generated_rate_mps
+t3_offline_qos0,overall,0,244,244,0,0,0,204,204,0,0,0,83.607,16.393,83.607,204,14.275,12.143,31.765,0.000,97.356,0,120.026,2.033
+t3_offline_qos0,sensor_01,0,61,61,0,0,0,51,51,0,0,0,83.607,16.393,83.607,51,9.526,6.517,27.254,0.000,33.822,0,120.002,0.508
+t3_offline_qos0,sensor_02,0,61,61,0,0,0,51,51,0,0,0,83.607,16.393,83.607,51,8.819,5.056,24.790,0.000,45.815,0,120.000,0.508
+t3_offline_qos0,sensor_03,0,61,61,0,0,0,51,51,0,0,0,83.607,16.393,83.607,51,19.450,15.170,44.167,0.507,91.563,0,120.010,0.508
+t3_offline_qos0,sensor_04,0,61,61,0,0,0,51,51,0,0,0,83.607,16.393,83.607,51,19.303,17.525,38.364,2.004,97.356,0,120.010,0.508
