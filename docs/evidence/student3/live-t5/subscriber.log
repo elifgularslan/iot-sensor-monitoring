@@ -1,0 +1,11 @@
+2026-12-12 17:54:40,878 [INFO] Database initialized at data\sensors.db
+2026-12-12 17:54:40,879 [INFO] Starting subscriber | run_id=t5-live-5cd9168a broker=127.0.0.1:1883
+2026-12-12 17:54:40,905 [INFO] Connected to broker 127.0.0.1:1883 | client_id=central-subscriber-t5-live-5cd9168a session_present=False
+2026-12-12 17:54:40,905 [INFO] Requested subscription to sensors/+/telemetry (qos=1) | rc=0 mid=1
+2026-12-12 17:54:40,907 [INFO] SUBACK received | mid=1 granted=['Granted QoS 1']
+2026-12-12 17:54:41,035 [INFO] Saved | sensor=sensor_03 id=t5-live-5cd9168a-first value=450.25 lux qos=1 seq=1
+2026-12-12 17:54:41,165 [INFO] Duplicate | sensor=sensor_03 id=t5-live-5cd9168a-first qos=1 seq=1
+2026-12-12 17:54:41,287 [WARNING] Rejected message on sensors/sensor_03/telemetry: Invalid JSON: Expecting value: line 1 column 10 (char 9)
+2026-12-12 17:54:41,415 [WARNING] Rejected message on sensors/sensor_03/telemetry: Missing required fields: ['unit']
+2026-12-12 17:54:41,440 [WARNING] Rejected message on sensors/sensor_02/telemetry: Topic mismatch: expected 'sensors/sensor_03/telemetry', got 'sensors/sensor_02/telemetry'
+2026-12-12 17:54:41,473 [INFO] Saved | sensor=sensor_03 id=t5-live-5cd9168a-recovery value=452.5 lux qos=1 seq=4

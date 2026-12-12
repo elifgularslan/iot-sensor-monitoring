@@ -1,0 +1,3 @@
+message_id,sensor_id,value,unit,qos,sequence,row_count
+t5-live-5cd9168a-first,sensor_03,450.25,lux,1,1,1
+t5-live-5cd9168a-recovery,sensor_03,452.5,lux,1,4,1
