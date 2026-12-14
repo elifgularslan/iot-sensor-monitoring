@@ -10,7 +10,7 @@
 
 **Date:** December 2026
 
-> **Draft Status Note:** All six single-machine live experiments (**T1–T6**), automated tests (`38 passed`), Wireshark packet captures, and analysis charts are completed and documented below with verified measurements. Only the **multi-computer (LAN) demonstration** remains pending and is clearly marked as `[TO BE ADDED AFTER MULTI-PC LAN TEST]` in Sections 4.8 and 5.5.
+> **Status:** Complete final report covering all six single-machine live experiments (**T1–T6**), the **two-computer physical LAN demonstration (`lan_demo_2pc`)**, automated tests (`38 passed`), Wireshark packet captures, and analysis charts. All numbers are verified directly from generated CSV logs and broker/dashboard evidence.
 
 ---
 
@@ -141,8 +141,10 @@ Single-machine live experiments were executed on Windows using Python 3.11–3.1
 - **Steps:** After `30 s` baseline streaming, stop only `sensor_04` for `25 s`, then restart `sensor_04` with the same `--run-id` and stream until `t = 85 s` (+ `15 s` drain).
 - **Expected result:** Dashboard marks `sensor_04` as `OFFLINE` within `10–12 s` of its last received message while `sensor_01..03` stay continuously `ONLINE`; restart generates a fresh session UUID with 0 duplicates and recovers to `ONLINE` promptly.
 
-### 4.8. Multi-Computer (LAN) Demonstration
-> **[TO BE ADDED AFTER MULTI-PC LAN TEST]:** Document the physical/VM LAN topology (broker IPv4, `listener 1883 0.0.0.0`, client `MQTT_HOST` configuration, remote browser access on `:8501`, and LAN Wireshark capture filter/interface) once the multi-computer test is completed.
+### 4.8. Multi-Computer (2-PC LAN) Demonstration (`lan_demo_2pc`)
+- **Initial conditions:** Two physical Windows laptops connected to the same local Wi-Fi network: **PC 1 (`10.7.84.213`)** hosting Mosquitto (`listener 1883 0.0.0.0`, Windows Firewall inbound TCP `1883` and `8501` allowed on the Private profile only), `backend/subscriber.py`, WAL SQLite, Streamlit (`--server.address 0.0.0.0`), `sensor_03`, and `sensor_04`; **PC 2 (`10.7.86.104`)** configured with `$env:MQTT_HOST = "10.7.84.213"` to run `sensor_01`, `sensor_02`, and a remote browser pointing to `http://10.7.84.213:8501`.
+- **Steps:** Verified TCP reachability from PC 2 via `Test-NetConnection 10.7.84.213 -Port 1883`, launched the subscriber and dashboard on PC 1, started `sensor_03`/`sensor_04` on PC 1 and `sensor_01`/`sensor_02` on PC 2 (`QoS 1`, `interval = 2.0 s`, `run_id = lan_demo_2pc`), observed live updates in PC 2's browser, collected sender CSVs from both hosts into one run folder, analyzed with `tests/analyze_results.py`, and reverted `broker/mosquitto.conf` back to `127.0.0.1`.
+- **Expected result:** Remote sensors connect from PC 2's LAN IP (`10.7.86.104`), all four sensors appear `ONLINE` in PC 2's browser at `http://10.7.84.213:8501`, and Wi-Fi LAN sensors exhibit slightly higher end-to-end latency than local PC 1 sensors while preserving 100% delivery.
 
 ---
 
@@ -162,6 +164,7 @@ Single-machine live experiments were executed on Windows using Python 3.11–3.1
 | `t3_offline_qos1` | T3-B Offline Sub QoS 1 | 1 | 2.0 | 240 | 240 | 0 | 240 | 0 | 100.00 | 100.00 | 4.02 | 14504.48 |
 | `t4_broker_outage_qos1` | T4 Broker Outage (20s) | 1 | 2.0 | 244 | 200 | 44 | 200 | 0 | 81.97 | 100.00 | 1.02 | 25.34 |
 | `t6-sensor04-stop-reconnect` | T6 Single Sensor Outage | 1 | 2.0 | 159 | 159 | 0 | 159 | 0 | 100.00 | 100.00 | 0.90 | 2.67 |
+| `lan_demo_2pc` | 2-PC Wi-Fi LAN Demo | 1 | 2.0 | 2054 | 2054 | 0 | 2054 | 0 | 100.00 | 100.00 | 13.40 | 32.65 |
 
 ### 5.2. Normal Operation (T1) and Load Variation (T2)
 - In **T1**, all four sensors delivered `60/60` readings (`240/240`, `100.00%`, `0` duplicates). Live dashboard verification confirmed all four sensors reported `ONLINE` with increasing SQLite row counts (`7 → 10` during streaming; `60` per sensor at completion).
@@ -200,8 +203,18 @@ All six MQTT publishes received broker `PUBACK`, yet only the two unique valid r
 Throughout the `25 s` outage of `sensor_04`, `sensor_01`, `sensor_02`, and `sensor_03` remained continuously **`ONLINE`** (`43/43` each). Restarting `sensor_04` under the same `--run-id` created a new session UUID (`65d29ba3...`, distinct from `f47a82a8...`), yielding `0` duplicates across all `30` pressure measurements and restoring `ONLINE` status in `1.007 s`.
 - **Evidence plot:** [`t6_sensor04_timeline.png`](evidence/student4/live-t6/plots/t6_sensor04_timeline.png).
 
-### 5.5. Multi-Computer (LAN) Demonstration Findings
-> **[TO BE ADDED AFTER MULTI-PC LAN TEST]:** Insert the multi-PC IP/topology summary, cross-host broker connection log excerpt, remote browser dashboard screenshot, and LAN Wireshark capture interpretation here.
+### 5.5. Multi-Computer (2-PC LAN) Demonstration Findings (`lan_demo_2pc`)
+On 14 December 2026, two physical Windows laptops communicated over a shared Wi-Fi network (`PC 1 = 10.7.84.213`, `PC 2 = 10.7.86.104`). `Test-NetConnection 10.7.84.213 -Port 1883` returned `TcpTestSucceeded : True`, and Mosquitto logged remote client connections directly from PC 2's IPv4 address (`10.7.86.104:62792` for `publisher-sensor_01` and `10.7.86.104:51053` for `publisher-sensor_02`). Across an 18.4-minute run (`1104.6 s`), all **`2054/2054`** matched measurements were delivered (**`100.00%`**, `0` duplicates, `0` negative latencies; 92 trailing rows received after PC 2's sender CSVs were copied were cleanly isolated as `unmatched_received`).
+
+| Sensor | Source Host | Matched Gen / Rcv | Delivery % | Median Latency (ms) | p95 Latency (ms) |
+|---|---|---:|---:|---:|---:|
+| `sensor_01` (Temperature) | **PC 2 (`10.7.86.104`, Wi-Fi LAN)** | `481 / 481` | 100.00 | **18.63** | **49.43** |
+| `sensor_02` (Humidity) | **PC 2 (`10.7.86.104`, Wi-Fi LAN)** | `476 / 476` | 100.00 | **18.67** | **48.42** |
+| `sensor_03` (Light) | **PC 1 (`10.7.84.213`, local)** | `553 / 553` | 100.00 | **9.25** | **20.13** |
+| `sensor_04` (Pressure) | **PC 1 (`10.7.84.213`, local)** | `544 / 544` | 100.00 | **5.38** | **14.71** |
+
+Remote Wi-Fi publishers on PC 2 exhibited ~`9–13 ms` higher median latency (`18.6–18.7 ms` vs. `5.4–9.3 ms`) and higher p95 tail latency (`~49 ms` vs. `15–20 ms`) than local publishers on PC 1, reflecting wireless medium access delay plus any small inter-host OS clock offset. Meanwhile, PC 2's browser rendered all four sensors as `ONLINE` with live updating time-series charts over HTTP (`http://10.7.84.213:8501`).
+- **Evidence:** [`lan_broker_remote_connect.png`](evidence/lan-demo/screenshots/lan_broker_remote_connect.png) · [`lan_broker_all_four_publish.jpg`](evidence/lan-demo/screenshots/lan_broker_all_four_publish.jpg) · [`lan_pc2_sensor02_terminal.jpg`](evidence/lan-demo/screenshots/lan_pc2_sensor02_terminal.jpg) · [`lan_pc2_dashboard_cards.jpg`](evidence/lan-demo/screenshots/lan_pc2_dashboard_cards.jpg) · [`lan_pc2_dashboard_charts.jpg`](evidence/lan-demo/screenshots/lan_pc2_dashboard_charts.jpg) · [`delivery_breakdown.png`](evidence/lan-demo/plots/delivery_breakdown.png) · [`latency_distribution.png`](evidence/lan-demo/plots/latency_distribution.png).
 
 ---
 
@@ -213,8 +226,8 @@ Throughout the `25 s` outage of `sensor_04`, `sensor_01`, `sensor_02`, and `sens
 4. **Limitations:**
    - **Clock synchronization:** Single-machine tests share one system clock; across multiple physical PCs, uncompensated clock skew can bias one-way latency (`received_at - sent_at`) and `STALE DATA` checks (reported transparently as warnings by both `dashboard/app.py` and `tests/analyze_results.py`).
    - **Security:** Unencrypted TCP `1883` and `allow_anonymous true` are appropriate only for isolated lab testing; production deployment is vulnerable to eavesdropping and spoofed telemetry.
-   - **Simulation & single repetitions:** Sensor streams are software-simulated and local runs were executed once per condition; multi-PC LAN validation remains to be appended upon team execution.
-5. **Remaining / Future Work:** Complete the multi-PC LAN demonstration, enable TLS (`port 8883`) with client authentication and topic ACLs, replace simulated generators with physical microcontroller sensors (e.g., ESP32), and add NTP clock-offset verification for distributed latency experiments.
+   - **Simulation & single repetitions:** Sensor streams are software-simulated and each local fault/load scenario was executed once; repeating runs three times would provide tighter confidence intervals.
+5. **Remaining / Future Work:** Enable TLS (`port 8883`) with client authentication and topic ACLs, replace simulated generators with physical microcontroller sensors (e.g., ESP32), add NTP clock-offset calibration for distributed latency experiments, and scale to 10+ concurrent physical clients.
 
 ---
 

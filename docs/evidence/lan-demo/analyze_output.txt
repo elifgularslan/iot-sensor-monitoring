@@ -1,0 +1,35 @@
+﻿=== Experiment Summary: lan_demo_2pc (QoS 1) ===
+Directory                 : .\data\experiments\lan_demo_2pc
+Generated (unique IDs)    : 2084
+  Accepted (Paho)         : 2084
+  Skipped (disconnected)  : 0
+  Publish errors          : 0
+Received total (matched)  : 2084
+Received unique (matched) : 2084
+Duplicates                : 0
+Unmatched received (other): 122
+Received but not accepted : 0
+Delivery % (generated)    : 100.00%
+Missing %  (generated)*   : 0.00%
+Delivery % (accepted)     : 100.00%
+Latency mean / med / p95  : 23.26 / 13.25 / 32.54 ms (n=2084)
+Latency min / max         : 2.66 / 4200.29 ms
+Observed duration / rate  : 1134.6 s / 1.84 msg/s
+*Missing % (generated) includes unsent measurements (skipped_disconnected/publish_error), not pure IP packet loss.
+
+Per-sensor breakdown:
+Sensor          Gen    Acc   Skip  UniqRcv   Dup  Del%(gen)   Med(ms)   p95(ms)
+sensor_01       481    481      0      481     0     100.00     18.63     49.43
+sensor_02       476    476      0      476     0     100.00     18.67     48.42
+sensor_03       568    568      0      568     0     100.00      9.25     19.57
+sensor_04       559    559      0      559     0     100.00      5.31     14.58
+
+Report Markdown row (TEAM_GUIDE Section 10.2):
+| Run ID | QoS | Generated | Accepted | Skipped/Err | Unique Rcv | Duplicates | Delivery % (gen) | Delivery % (acc) | Median (ms) | p95 (ms) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lan_demo_2pc | 1 | 2084 | 2084 | 0 | 2084 | 0 | 100.00 | 100.00 | 13.25 | 32.54 |
+
+Warnings:
+  [!] 122 row(s) in received.csv did not match any generated message_id for run 'lan_demo_2pc' (counted separately as unmatched_received).
+
+Saved summary CSV : .\data\experiments\lan_demo_2pc\summary.csv
