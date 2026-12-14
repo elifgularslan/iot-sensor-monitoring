@@ -1,0 +1,6 @@
+run_id,scope,qos,generated,accepted,skipped_disconnected,publish_error,other_send_status,received_total,received_unique,duplicates,unmatched_received,received_not_accepted,delivery_rate_generated_pct,missing_rate_generated_pct,delivery_rate_accepted_pct,latency_samples,latency_mean_ms,latency_median_ms,latency_p95_ms,latency_min_ms,latency_max_ms,negative_latency_count,duration_s,generated_rate_mps
+lan_demo_2pc,overall,1,2054,2054,0,0,0,2054,2054,0,92,0,100.000,0.000,100.000,2054,23.502,13.404,32.650,2.658,4200.288,0,1104.631,1.859
+lan_demo_2pc,sensor_01,1,481,481,0,0,0,481,481,0,46,0,100.000,0.000,100.000,481,40.348,18.635,49.426,11.920,3397.027,0,960.000,0.501
+lan_demo_2pc,sensor_02,1,476,476,0,0,0,476,476,0,46,0,100.000,0.000,100.000,476,39.353,18.669,48.416,12.381,4200.288,0,949.991,0.501
+lan_demo_2pc,sensor_03,1,553,553,0,0,0,553,553,0,0,0,100.000,0.000,100.000,553,10.530,9.252,20.132,2.815,167.147,0,1104.631,0.501
+lan_demo_2pc,sensor_04,1,544,544,0,0,0,544,544,0,0,0,100.000,0.000,100.000,544,7.924,5.377,14.713,2.658,141.039,0,1087.020,0.500
